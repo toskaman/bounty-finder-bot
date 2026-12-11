@@ -207,12 +207,19 @@ def run_recon(target_index):
         print(f"    - {sub}")
     sec = res["security_txt"]
     print(f"• security.txt [{sec['status']}]: Contacts={sec.get('fields', {}).get('contact', [])}")
+    dns_res = res.get("dns_doh") or {}
+    rec = dns_res.get("records") or {}
+    print(f"• Passive DNS [{dns_res.get('status')}]: A={rec.get('A', [])[:3]} | MX={len(rec.get('MX', []))} | TXT={len(rec.get('TXT', []))}")
     gh = res["github_meta"]
     meta = gh.get("meta") or {}
     if meta:
         print(f"• GitHub [{gh['status']}]: {meta.get('full_name')} | ★ {meta.get('stars')} | {meta.get('language')} | Last Push: {meta.get('pushed_at')}")
     else:
         print(f"• GitHub [{gh['status']}]: {gh.get('detail')}")
+    dev = res.get("dev_footprint") or {}
+    found_plats = [p for p, v in (dev.get("platforms") or {}).items() if v.get("found")]
+    print(f"• Dev Footprint ({dev.get('handle') or 'N/A'}) [{dev.get('status')}]: {found_plats}")
+    print(f"• OSINT Entity Graph: {len(res.get('osint_graph') or [])} correlated edges")
     print("="*70 + "\n")
 
 def run_status():

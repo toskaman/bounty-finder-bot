@@ -172,6 +172,25 @@ class TestBountySecurityHardening(unittest.TestCase):
         self.assertEqual(res["domain"], "")
         self.assertEqual(res["crt_sh"]["status"], STATUS_INVALID_URL)
         self.assertEqual(res["github_meta"]["status"], STATUS_INVALID_URL)
+        self.assertEqual(res["dns_doh"]["status"], STATUS_INVALID_URL)
+
+    def test_osint_graph_and_dev_handle_validation(self):
+        from core import osint_recon
+        from core.security import STATUS_INVALID_URL
+
+        bad_handle = osint_recon.check_dev_footprint("../evil/path")
+        self.assertEqual(bad_handle["status"], STATUS_INVALID_URL)
+
+        graph = osint_recon.build_osint_graph({
+            "domain": "example.org",
+            "crt_sh": {"subdomains": ["api.example.org"]},
+            "dns_doh": {"records": {"A": ["93.184.216.34"], "MX": ["10 mail.example.org"], "TXT": []}},
+            "security_txt": {"fields": {"contact": ["mailto:sec@example.org"]}},
+            "github_meta": {"meta": {"full_name": "example/core"}},
+            "dev_footprint": {"handle": "example", "platforms": {"github": {"found": True, "url": "https://api.github.com/users/example"}}},
+        })
+        rels = {e["relation"] for e in graph}
+        self.assertTrue({"HAS_SUBDOMAIN", "RESOLVES_TO_IP", "USES_MX", "SECURITY_CONTACT", "HOSTS_REPO", "PRESENT_ON_GITHUB"}.issubset(rels))
 
 
 if __name__ == "__main__":
