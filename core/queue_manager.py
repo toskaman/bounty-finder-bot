@@ -7,10 +7,11 @@ import json
 import logging
 import sys
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from config import DISCOVERED_FILE, PRIORITY_QUEUE_FILE, WALLETS
+from core.security import scrub_untrusted_text, validate_github_repo_url, validate_public_url
 
 logger = logging.getLogger("QueueManager")
 
@@ -68,10 +69,17 @@ class QueueManager:
         updated_count = 0
 
         for target in new_targets:
+            target["name"] = scrub_untrusted_text(target.get("name", "Unknown")).strip() or "Unknown"
+            target["kind"] = scrub_untrusted_text(target.get("kind", "Bug Bounty")).strip() or "Bug Bounty"
+            if target.get("url") and not validate_public_url(target["url"]):
+                target["url"] = ""
+            if target.get("github_repo") and not validate_github_repo_url(target["github_repo"]):
+                target["github_repo"] = None
+
             tid = target["id"]
             target["payout_wallet"] = self.attach_wallet(target.get("chain", "Ethereum"))
             target["actionability_score"] = self.calculate_actionability_score(target)
-            target["last_seen"] = datetime.utcnow().isoformat()
+            target["last_seen"] = datetime.now(timezone.utc).isoformat()
 
             if tid not in discovered_map:
                 discovered_map[tid] = target

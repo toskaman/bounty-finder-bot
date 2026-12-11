@@ -24,6 +24,7 @@ from sources.immunefi_miner import ImmunefiMiner
 from core.queue_manager import QueueManager
 from core.vulnerability_scanner import VulnerabilityScanner
 from core.report_generator import ReportGenerator
+from core.security import redact_secrets, safe_slug, validate_github_repo_url
 
 # Setup logging
 logging.basicConfig(
@@ -42,24 +43,25 @@ def run_mine():
     all_targets = []
 
     # 1. Mine Cantina (Live Competitions & Bug Bounties)
+    cantina = CantinaMiner()
     try:
-        cantina = CantinaMiner()
         c_targets = cantina.mine()
         all_targets.extend(c_targets)
     except Exception as e:
-        logger.error(f"Cantina mining error: {e}")
+        logger.error(f"Cantina mining error: {redact_secrets(str(e))}")
 
     # 2. Mine Immunefi (Solana & EVM High-Reward Programs)
+    immunefi = ImmunefiMiner()
     try:
-        immunefi = ImmunefiMiner()
         i_targets = immunefi.mine()
         all_targets.extend(i_targets)
     except Exception as e:
-        logger.error(f"Immunefi mining error: {e}")
+        logger.error(f"Immunefi mining error: {redact_secrets(str(e))}")
 
     # 3. Sync & Rank
     stats = qm.sync(all_targets)
     print("\n" + "-"*70)
+    print(f"[*] SOURCE HEALTH: Cantina={cantina.last_status['status']} ({cantina.last_status['count']}) | Immunefi={immunefi.last_status['status']} ({immunefi.last_status['count']})")
     print(f"[OK] MINING COMPLETED: {stats['new_count']} New | {stats['priority_count']} Active Priority Targets Ranked.")
     print("-"*70)
 
@@ -132,28 +134,31 @@ def run_scan(target_index):
     if not repo_url:
         print(f"[ERROR] No GitHub repository linked for {target.get('name')}.")
         return
+    if not validate_github_repo_url(repo_url):
+        print(f"[ERROR] Refusing unsafe repository URL for {target.get('name')}: {repo_url}")
+        return
 
     print("\n" + "="*70)
     print(f"[VULNERABILITY SCANNER] TARGET: {target.get('name').upper()}")
     print("="*70)
 
     # Check local desktop clone first
-    desktop_candidate = Path("C:/Users/pc/OneDrive/Desktop") / repo_url.split("/")[-1]
+    repo_slug = safe_slug(repo_url.rstrip("/").split("/")[-1], fallback="target_repo")
+    desktop_candidate = Path("C:/Users/pc/OneDrive/Desktop") / repo_slug
     scan_dir = None
 
     if desktop_candidate.exists():
         print(f"[+] Found existing local repository: {desktop_candidate}")
         scan_dir = desktop_candidate
     else:
-        # Clone into workspace
-        target_name = repo_url.split("/")[-1]
-        scan_dir = WORKSPACE_DIR / target_name
+        # Clone into workspace using safe directory name & `--` end-of-options delimiter
+        scan_dir = WORKSPACE_DIR / repo_slug
         if not scan_dir.exists():
             print(f"[+] Cloning {repo_url} into {scan_dir}...")
             try:
-                subprocess.run(["git", "clone", "--depth", "1", repo_url, str(scan_dir)], check=True)
+                subprocess.run(["git", "clone", "--depth", "1", "--", repo_url, str(scan_dir)], check=True)
             except Exception as e:
-                print(f"[ERROR] Git clone failed: {e}")
+                print(f"[ERROR] Git clone failed: {redact_secrets(str(e))}")
                 return
 
     scanner = VulnerabilityScanner()

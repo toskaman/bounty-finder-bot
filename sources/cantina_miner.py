@@ -6,12 +6,25 @@ No login required - parses public data stream.
 import re
 import json
 import urllib.request
+import urllib.error
 import logging
 import sys
 import os
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from config import USER_AGENT, MIN_BOUNTY_USD
+from core.security import (
+    BLOCKED_STATUS_CODES,
+    STATUS_BLOCKED,
+    STATUS_ERROR,
+    STATUS_INVALID_URL,
+    STATUS_NO_RESULTS,
+    STATUS_OK,
+    redact_secrets,
+    scrub_untrusted_text,
+    validate_github_repo_url,
+    validate_public_url,
+)
 
 logger = logging.getLogger("CantinaMiner")
 
@@ -19,15 +32,26 @@ class CantinaMiner:
     def __init__(self):
         self.url = "https://cantina.xyz/competitions"
         self.headers = {"User-Agent": USER_AGENT}
+        self.last_status = {"source": "Cantina", "status": STATUS_NO_RESULTS, "count": 0, "detail": ""}
 
     def mine(self):
         logger.info("Fetching Cantina live competitions and bounties...")
+        if not validate_public_url(self.url):
+            self.last_status = {"source": "Cantina", "status": STATUS_INVALID_URL, "count": 0, "detail": "unsafe URL"}
+            return []
         try:
             req = urllib.request.Request(self.url, headers=self.headers)
             with urllib.request.urlopen(req, timeout=15) as resp:
-                html = resp.read().decode("utf-8")
+                html = resp.read().decode("utf-8", errors="ignore")
+        except urllib.error.HTTPError as he:
+            st = STATUS_BLOCKED if he.code in BLOCKED_STATUS_CODES else STATUS_ERROR
+            self.last_status = {"source": "Cantina", "status": st, "count": 0, "detail": f"HTTP {he.code}"}
+            logger.error(f"Cantina request returned HTTP {he.code} ({st})")
+            return []
         except Exception as e:
-            logger.error(f"Failed to fetch Cantina page: {e}")
+            detail = redact_secrets(str(e))
+            self.last_status = {"source": "Cantina", "status": STATUS_ERROR, "count": 0, "detail": detail}
+            logger.error(f"Failed to fetch Cantina page: {detail}")
             return []
 
         targets = []
@@ -100,12 +124,16 @@ class CantinaMiner:
 
             # URLs
             target_url = f"https://cantina.xyz/competitions/{target_id}" if is_competition else f"https://cantina.xyz/bounties/{target_id}"
+            if not validate_public_url(target_url):
+                target_url = ""
 
             # GitHub repo extraction
             repo_m = re.findall(r'https://github\.com/([a-zA-Z0-9_\-]+/[a-zA-Z0-9_\-]+)', chunk)
             github_repo = f"https://github.com/{repo_m[0]}" if repo_m else None
             if "e275368c" in target_id:
                 github_repo = "https://github.com/revert-finance/v4lend"
+            if github_repo and not validate_github_repo_url(github_repo):
+                github_repo = None
 
             # Chain
             chain = "Ethereum / EVM"
@@ -116,12 +144,13 @@ class CantinaMiner:
             elif "arbitrum" in chunk.lower():
                 chain = "Arbitrum"
 
+            clean_name = scrub_untrusted_text(name).strip() or f"Protocol-{target_id[:8]}"
             target = {
                 "id": f"cantina_{target_id}",
                 "target_uuid": target_id,
                 "platform": "Cantina",
-                "name": name,
-                "kind": kind,
+                "name": clean_name,
+                "kind": scrub_untrusted_text(kind).strip(),
                 "reward_pool_usd": reward_amount,
                 "currency": "USDC",
                 "chain": chain,
@@ -136,6 +165,12 @@ class CantinaMiner:
 
         # Sort by reward descending
         targets.sort(key=lambda x: x["reward_pool_usd"], reverse=True)
+        self.last_status = {
+            "source": "Cantina",
+            "status": STATUS_OK if targets else STATUS_NO_RESULTS,
+            "count": len(targets),
+            "detail": "",
+        }
         logger.info(f"Cantina Miner extracted {len(targets)} verified high-payout opportunities.")
         return targets
 
