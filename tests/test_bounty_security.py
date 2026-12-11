@@ -134,6 +134,45 @@ class TestBountySecurityHardening(unittest.TestCase):
             qm_mod.PRIORITY_QUEUE_FILE = old_prio
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_nuclei_templates_and_masked_leak_detection(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            sol = tmp / "ProxyVault.sol"
+            raw_aws = "AKIA" + "IOSFODNN7EXAMPLE"
+            sol.write_text(
+                "function auth() public { require(tx.origin == owner); }\n"
+                f'// oops {raw_aws}\n',
+                encoding="utf-8",
+            )
+            scanner = VulnerabilityScanner()
+            findings = scanner.scan_directory(tmp)
+            ids = {f["pattern_id"]: f for f in findings}
+            self.assertIn("SOL-06", ids)
+            self.assertIn("CWE-477", ids["SOL-06"]["cwe"])
+            self.assertIn("LEAK-01", ids)
+            self.assertNotIn(raw_aws, ids["LEAK-01"]["snippet"])
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_passive_osint_recon_parsing_and_url_safety(self):
+        from core import osint_recon
+        from core.security import STATUS_INVALID_URL
+
+        parsed = osint_recon.parse_security_txt(
+            "Contact: mailto:sec@example.com\n"
+            "Policy: https://example.com/bounty\n"
+            "Acknowledgments: https://example.com/hof\n"
+        )
+        self.assertEqual(parsed["contact"], ["mailto:sec@example.com"])
+        self.assertEqual(parsed["policy"], ["https://example.com/bounty"])
+
+        res = osint_recon.run_passive_recon(
+            {"url": "http://127.0.0.1:8080/internal", "github_repo": "ext::sh -c id"}
+        )
+        self.assertEqual(res["domain"], "")
+        self.assertEqual(res["crt_sh"]["status"], STATUS_INVALID_URL)
+        self.assertEqual(res["github_meta"]["status"], STATUS_INVALID_URL)
+
 
 if __name__ == "__main__":
     unittest.main()

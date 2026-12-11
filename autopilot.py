@@ -176,12 +176,43 @@ def run_scan(target_index):
             finding_rows.append([
                 f"#{i}",
                 f.get("severity"),
+                f.get("pattern_id", "") + (f" ({f['cwe']})" if f.get("cwe") else ""),
                 f.get("file"),
                 f"L{f.get('line')}",
                 f.get("title")[:40]
             ])
-        print(tabulate(finding_rows, headers=["#", "Severity", "File", "Line", "Vulnerability Pattern"], tablefmt="grid"))
+        print(tabulate(finding_rows, headers=["#", "Severity", "Rule / CWE", "File", "Line", "Vulnerability Pattern"], tablefmt="grid"))
         print(f"\n[*] Total findings identified: {len(findings)} (showing top 15).")
+    print("="*70 + "\n")
+
+def run_recon(target_index):
+    from core.osint_recon import run_passive_recon
+
+    qm = QueueManager()
+    queue = qm.priority_queue
+    try:
+        target = queue[int(target_index) - 1]
+    except Exception:
+        print(f"[ERROR] Invalid target index: {target_index}. Must be between 1 and {len(queue)}.")
+        return
+
+    print("\n" + "="*70)
+    print(f"[PASSIVE OSINT RECON] TARGET: {target.get('name', 'Unknown').upper()}")
+    print("="*70)
+    res = run_passive_recon(target)
+    print(f"• Primary Domain: {res['domain'] or 'N/A'}")
+    ct = res["crt_sh"]
+    print(f"• crt.sh Subdomains [{ct['status']}]: {len(ct['subdomains'])} found")
+    for sub in ct["subdomains"][:10]:
+        print(f"    - {sub}")
+    sec = res["security_txt"]
+    print(f"• security.txt [{sec['status']}]: Contacts={sec.get('fields', {}).get('contact', [])}")
+    gh = res["github_meta"]
+    meta = gh.get("meta") or {}
+    if meta:
+        print(f"• GitHub [{gh['status']}]: {meta.get('full_name')} | ★ {meta.get('stars')} | {meta.get('language')} | Last Push: {meta.get('pushed_at')}")
+    else:
+        print(f"• GitHub [{gh['status']}]: {gh.get('detail')}")
     print("="*70 + "\n")
 
 def run_status():
@@ -205,6 +236,7 @@ def main():
     parser.add_argument("--list", action="store_true", help="List all priority targets in queue")
     parser.add_argument("--target", type=int, help="Inspect a specific target by list number (e.g. --target 1)")
     parser.add_argument("--scan", type=int, help="Run invariant vulnerability scanner on a target (e.g. --scan 1)")
+    parser.add_argument("--recon", type=int, help="Run passive OSINT recon on a target (e.g. --recon 1)")
     parser.add_argument("--status", action="store_true", help="View system status and registered payout wallets")
 
     args = parser.parse_args()
@@ -217,6 +249,8 @@ def main():
         run_target(args.target)
     elif args.scan:
         run_scan(args.scan)
+    elif args.recon:
+        run_recon(args.recon)
     elif args.status:
         run_status()
     else:
