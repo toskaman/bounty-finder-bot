@@ -142,14 +142,14 @@ def run_scan(target_index):
     print(f"[VULNERABILITY SCANNER] TARGET: {target.get('name').upper()}")
     print("="*70)
 
-    # Check local desktop clone first
     repo_slug = safe_slug(repo_url.rstrip("/").split("/")[-1], fallback="target_repo")
-    desktop_candidate = Path("C:/Users/pc/OneDrive/Desktop") / repo_slug
+    local_base = os.environ.get("LOCAL_REPOS_DIR")
+    local_candidate = Path(local_base) / repo_slug if local_base else None
     scan_dir = None
 
-    if desktop_candidate.exists():
-        print(f"[+] Found existing local repository: {desktop_candidate}")
-        scan_dir = desktop_candidate
+    if local_candidate and local_candidate.exists():
+        print(f"[+] Found existing local repository: {local_candidate}")
+        scan_dir = local_candidate
     else:
         # Clone into workspace using safe directory name & `--` end-of-options delimiter
         scan_dir = WORKSPACE_DIR / repo_slug

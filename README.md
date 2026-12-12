@@ -29,7 +29,7 @@ BountyFinder Bot is a zero-login, automated discovery and vulnerability assessme
 
 Install dependencies:
 ```bash
-pip install tabulate
+pip install -r requirements.txt
 ```
 
 ### 2. Run Autonomous Mining & Discovery
@@ -86,7 +86,10 @@ bounty-finder-bot/
 ---
 
 ## 🔒 Security & Privacy Notice
-This tool is built strictly for defensive code auditing, protocol verification, and authorized whitehat bug bounty research. All target information is derived from public bug bounty disclosures.
+This tool is built strictly for defensive code auditing, protocol verification, and authorized whitehat bug bounty research. All target information is derived from public bug bounty disclosures. Optional payout addresses can be supplied via `PAYOUT_ETH_ADDRESS`, `PAYOUT_BTC_ADDRESS`, and `PAYOUT_SOL_ADDRESS`.
+
+## 📄 License
+MIT License — see [LICENSE](LICENSE).
 
 ---
 *Created by turfin-logic*

@@ -7,11 +7,11 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 
-# User's Verified Phantom Payout Wallets
+# Optional payout wallet addresses (set via environment variables)
 WALLETS = {
-    "ETH": "0xe87b614ed54a14e61da996bdaed81e02045ba991",
-    "BTC": "bc1p3wf3xk57jz59n6ajv5e3vwphlzqlhdepszeyh3yw0rw8uzxxphdsyakaed",
-    "SOL": "9DFpYkzcWrCwiqWkrSDmU8KmCbf2yoJvVrdq8grBqFx9"
+    "ETH": os.environ.get("PAYOUT_ETH_ADDRESS", ""),
+    "BTC": os.environ.get("PAYOUT_BTC_ADDRESS", ""),
+    "SOL": os.environ.get("PAYOUT_SOL_ADDRESS", ""),
 }
 
 # Filtering Rules
