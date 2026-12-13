@@ -35,9 +35,11 @@ from core.queue_manager import QueueManager
 from core.report_generator import ReportGenerator
 from core.security import STATUS_NO_RESULTS, STATUS_OK, redact_secrets, safe_slug, validate_github_repo_url
 from core.vulnerability_scanner import VulnerabilityScanner
+from core.web2_recon import run_web2_surface_scan
 from sources.cantina_miner import CantinaMiner
 from sources.code4rena_miner import Code4renaMiner
 from sources.immunefi_miner import ImmunefiMiner
+from sources.web2_bounty_miner import BugcrowdMiner, HackerOneMiner, YesWeHackMiner
 
 # Setup logging
 logging.basicConfig(
@@ -51,11 +53,14 @@ _HEALTHY_REFRESH_STATUSES = frozenset({STATUS_OK, STATUS_NO_RESULTS})
 
 
 def _collect_mined_targets():
-    """Run all configured miners and return (targets, miner_statuses, healthy_platforms)."""
+    """Run all configured Web3 + Web2 miners and return (targets, miner_statuses, healthy_platforms)."""
     miners = [
         ("Cantina", CantinaMiner()),
         ("Code4rena", Code4renaMiner()),
         ("Immunefi", ImmunefiMiner()),
+        ("HackerOne", HackerOneMiner()),
+        ("Bugcrowd", BugcrowdMiner()),
+        ("YesWeHack", YesWeHackMiner()),
     ]
     all_targets = []
     statuses = {}
@@ -261,6 +266,17 @@ def run_recon(target_index):
     found_plats = [p for p, v in (dev.get("platforms") or {}).items() if v.get("found")]
     print(f"• Dev Footprint ({dev.get('handle') or 'N/A'}) [{dev.get('status')}]: {found_plats}")
     print(f"• OSINT Entity Graph: {len(res.get('osint_graph') or [])} correlated edges")
+
+    if target.get("wildcard_domains") or target.get("in_scope_domains"):
+        surf = run_web2_surface_scan(target, max_subdomains=10)
+        res["web2_surface"] = surf
+        print(f"• Web2 Subdomains (in-scope) [{surf['status']}]: {len(surf['discovered_subdomains'])} discovered, {len(surf['live_hosts'])} live")
+        for host_info in surf["live_hosts"][:8]:
+            print(f"    - [{host_info.get('status')}] {host_info.get('url')} | {host_info.get('title') or host_info.get('server') or ''}")
+        if surf["findings"]:
+            print(f"• Web2 Surface Candidates: {len(surf['findings'])}")
+            for f in surf["findings"]:
+                print(f"    ! [{f.get('severity')}] {f.get('title')}")
     print("=" * 70 + "\n")
     return res
 
@@ -282,8 +298,8 @@ def _save_patrol_state(state):
         json.dump(state, f, indent=2)
 
 
-def run_patrol(max_scans=3, min_score=35, include_kyc=False, force_rescan=False):
-    """Autonomous end-to-end hunt: Mine -> Prioritize -> Recon & Clone Scan -> Reports & Dispatch."""
+def run_patrol(max_scans=3, max_web2_scans=3, min_score=35, include_kyc=False, force_rescan=False):
+    """Autonomous end-to-end hunt: Mine (Web3+Web2) -> Recon & Scan -> Web2 Surface Probe -> Reports & Dispatch."""
     now_utc = datetime.now(timezone.utc)
     now_iso = now_utc.isoformat()
     print("\n" + "=" * 70)
@@ -295,7 +311,7 @@ def run_patrol(max_scans=3, min_score=35, include_kyc=False, force_rescan=False)
     state = _load_patrol_state()
     scanned_history = state.setdefault("scanned_targets", {})
 
-    # Pick targets with valid GitHub repos, prioritizing non-KYC & unscanned / recently pushed
+    # 1. Pick GitHub-backed targets (Web3 + HackerOne/Web2 SOURCE_CODE repos)
     candidates = [
         t for t in queue
         if t.get("github_repo") and int(t.get("actionability_score", 0)) >= min_score
@@ -331,7 +347,6 @@ def run_patrol(max_scans=3, min_score=35, include_kyc=False, force_rescan=False)
         pushed_at = str(gh_meta.get("pushed_at") or "")
         prev = scanned_history.get(target["id"]) or {}
 
-        # Skip redundant clone/scan if repo hasn't changed since last scan unless forced
         if not force_rescan and prev and pushed_at and prev.get("pushed_at") == pushed_at:
             logger.info(f"Skipping unchanged repo for {target['name']} (pushed_at={pushed_at}).")
             scanned_summaries.append({
@@ -364,10 +379,10 @@ def run_patrol(max_scans=3, min_score=35, include_kyc=False, force_rescan=False)
                 "description": (
                     f"{top.get('description', '')}\n\n"
                     f"**Automated Patrol Tally:** {len(crit_high)} HIGH/CRITICAL candidates "
-                    f"out of {len(findings)} total production-contract matches."
+                    f"out of {len(findings)} total production-file matches."
                 ),
-                "impact": f"Potential {top.get('cwe', 'smart contract')} invariant failure impacting ${target.get('reward_pool_usd', 0):,} {target.get('currency', 'USDC')} pool.",
-                "mitigation": top.get("remediation", "Verify manually and add invariant tests before disclosure."),
+                "impact": f"Potential {top.get('cwe', 'security')} issue impacting ${target.get('reward_pool_usd', 0):,} {target.get('currency', 'USD')} program.",
+                "mitigation": top.get("remediation", "Verify manually and add PoC before disclosure."),
                 "snippet": top.get("snippet", ""),
             })
             report_rel = str(rep_path.relative_to(PATROL_SUMMARY_FILE.parent.parent)).replace("\\", "/")
@@ -393,6 +408,56 @@ def run_patrol(max_scans=3, min_score=35, include_kyc=False, force_rescan=False)
             "skipped_unchanged": False,
         })
 
+    # 2. Pick Web2 attack-surface targets (HackerOne, Bugcrowd, YesWeHack wildcards/domains)
+    web2_history = state.setdefault("web2_surface_targets", {})
+    web2_candidates = [
+        t for t in queue
+        if (t.get("wildcard_domains") or t.get("in_scope_domains"))
+        and int(t.get("actionability_score", 0)) >= min_score
+    ]
+    web2_candidates.sort(
+        key=lambda t: (1 if t["id"] not in web2_history else 0, len(t.get("wildcard_domains") or []), int(t.get("reward_pool_usd") or 0)),
+        reverse=True,
+    )
+
+    web2_summaries = []
+    for target in web2_candidates[:max_web2_scans]:
+        surf = run_web2_surface_scan(target, max_subdomains=8)
+        w2_findings = surf.get("findings") or []
+        w2_crit_high = [f for f in w2_findings if f.get("severity") in ("CRITICAL", "HIGH")]
+        rep_rel = ""
+        if w2_crit_high:
+            top = w2_crit_high[0]
+            rep_path = reporter.generate(target, {
+                "title": f"{top.get('pattern_id', 'WEB2')} - {top.get('title', 'Attack Surface Candidate')}",
+                "severity": top.get("severity", "HIGH"),
+                "contract": top.get("file", "host"),
+                "line": 1,
+                "description": top.get("description", ""),
+                "impact": f"In-scope Web2 surface finding on {target.get('platform')} program (up to ${target.get('reward_pool_usd', 0):,} {target.get('currency', 'USD')}).",
+                "mitigation": top.get("remediation", "Verify manually against program scope before submission."),
+                "snippet": top.get("snippet", ""),
+            })
+            rep_rel = str(rep_path.relative_to(PATROL_SUMMARY_FILE.parent.parent)).replace("\\", "/")
+            generated_reports.append((target, top, len(w2_crit_high), rep_rel))
+
+        web2_history[target["id"]] = {
+            "name": target.get("name"),
+            "last_probed_utc": now_iso,
+            "subdomains": len(surf.get("discovered_subdomains") or []),
+            "live_hosts": len(surf.get("live_hosts") or []),
+            "findings": len(w2_findings),
+            "report_path": rep_rel,
+        }
+        web2_summaries.append({
+            "target": target,
+            "subdomains": len(surf.get("discovered_subdomains") or []),
+            "live_hosts": len(surf.get("live_hosts") or []),
+            "findings": len(w2_findings),
+            "critical_high": len(w2_crit_high),
+            "report_path": rep_rel,
+        })
+
     state["last_patrol_utc"] = now_iso
     state["source_statuses"] = statuses
     _save_patrol_state(state)
@@ -405,7 +470,7 @@ def run_patrol(max_scans=3, min_score=35, include_kyc=False, force_rescan=False)
         f"- **Active Priority Targets:** {len(queue)} (`{mine_stats['new_count']}` new, `{mine_stats.get('retired_count', 0)}` retired)",
         "- **Source Health:** " + " | ".join(f"`{k}`={v.get('status')} ({v.get('count', 0)})" for k, v in statuses.items()),
         "",
-        "## Top Scanned Targets",
+        "## Top Scanned Code Repositories",
         "",
         "| Protocol | Platform | Reward Pool | KYC | Repo | Critical/High Hits | Report |",
         "|---|---|---:|:---:|---|---:|---|",
@@ -422,19 +487,36 @@ def run_patrol(max_scans=3, min_score=35, include_kyc=False, force_rescan=False)
     if not scanned_summaries:
         summary_lines.append("| (No eligible GitHub-backed targets scanned in this window) | — | — | — | — | 0 | — |")
 
+    summary_lines.extend([
+        "",
+        "## Top Web2 Attack-Surface Probes (`subfinder` + `httpx`)",
+        "",
+        "| Program | Platform | Max Reward | Subdomains | Live Hosts | Candidates | Report |",
+        "|---|---|---:|---:|---:|---:|---|",
+    ])
+    for w in web2_summaries:
+        t = w["target"]
+        rep_cell = f"`{w['report_path']}`" if w["report_path"] else "—"
+        summary_lines.append(
+            f"| {t.get('name')} | {t.get('platform')} | ${t.get('reward_pool_usd', 0):,} | "
+            f"{w['subdomains']} | {w['live_hosts']} | {w['critical_high']} / {w['findings']} | {rep_cell} |"
+        )
+    if not web2_summaries:
+        summary_lines.append("| (No Web2 wildcard/domain targets probed in this window) | — | — | 0 | 0 | 0 | — |")
+
     summary_lines.extend(["", "## Top Priority Queue (Live)", ""])
-    for i, t in enumerate(queue[:10], 1):
+    for i, t in enumerate(queue[:15], 1):
+        scope_hint = t.get("github_repo") or (", ".join((t.get("wildcard_domains") or t.get("in_scope_domains") or [])[:2])) or "N/A"
         summary_lines.append(
             f"{i}. **{t.get('name')}** ({t.get('platform')}, {t.get('kind')}) — "
             f"${t.get('reward_pool_usd', 0):,} {t.get('currency')} | Score: {t.get('actionability_score')}/100 | "
-            f"Repo: `{t.get('github_repo') or 'N/A'}`"
+            f"Scope: `{scope_hint}`"
         )
     PATROL_SUMMARY_FILE.write_text("\n".join(summary_lines) + "\n", encoding="utf-8")
 
-    # Emit GitHub Issue dispatch artifact when new reports were generated OR brand-new targets discovered
-    new_reports = [r for r in generated_reports]
-    if new_reports:
-        top_target, top_f, ch_count, rep_rel = new_reports[0]
+    # Emit GitHub Issue dispatch artifact when new reports were generated
+    if generated_reports:
+        top_target, top_f, ch_count, rep_rel = generated_reports[0]
         dispatch_title = (
             f"🛡️ [BOUNTY PATROL]: {top_target.get('name')} "
             f"({ch_count} HIGH/CRIT candidates | ${top_target.get('reward_pool_usd', 0):,})"
@@ -445,14 +527,14 @@ def run_patrol(max_scans=3, min_score=35, include_kyc=False, force_rescan=False)
             f"- **Program ID:** `{top_target.get('id')}`",
             f"- **Platform:** {top_target.get('platform')} ({top_target.get('kind')})",
             f"- **Reward Pool:** ${top_target.get('reward_pool_usd', 0):,} {top_target.get('currency')}",
-            f"- **Repository:** {top_target.get('github_repo')}",
+            f"- **Scope / Repo:** {top_target.get('github_repo') or ', '.join((top_target.get('wildcard_domains') or top_target.get('in_scope_domains') or [])[:3])}",
             f"- **Program URL:** {top_target.get('url')}",
             f"- **Top Candidate:** `{top_f.get('pattern_id')}` ({top_f.get('cwe')}) in `{top_f.get('rel_path') or top_f.get('file')}` line {top_f.get('line')}",
             f"- **Generated Report:** `{rep_rel}`",
             "",
-            "> **Verification Required:** Static invariant candidates must be manually audited and proven with a Foundry/Anchor PoC before submission.",
+            "> **Verification Required:** Automated static/surface candidates must be manually audited and verified against program scope before submission.",
             "",
-            f"Full run details: `reports/latest_patrol_summary.md`",
+            "Full run details: `reports/latest_patrol_summary.md`",
         ]
         DISPATCH_BODY_FILE.write_text("\n".join(body_lines) + "\n", encoding="utf-8")
         DISPATCH_META_FILE.write_text(
@@ -469,9 +551,12 @@ def run_patrol(max_scans=3, min_score=35, include_kyc=False, force_rescan=False)
             if fpath.exists():
                 fpath.unlink()
 
-    print(f"\n[OK] PATROL COMPLETE: {len(scanned_summaries)} targets evaluated | {len(generated_reports)} new reports written.")
+    print(
+        f"\n[OK] PATROL COMPLETE: {len(scanned_summaries)} code repos + "
+        f"{len(web2_summaries)} Web2 surfaces evaluated | {len(generated_reports)} new reports written."
+    )
     print(f"[*] Summary: {PATROL_SUMMARY_FILE}")
-    return {"mine_stats": mine_stats, "scanned": scanned_summaries, "reports": generated_reports}
+    return {"mine_stats": mine_stats, "scanned": scanned_summaries, "web2_scanned": web2_summaries, "reports": generated_reports}
 
 
 def run_status():
@@ -499,6 +584,7 @@ def main():
     parser.add_argument("--recon", type=int, help="Run passive OSINT recon on a target (e.g. --recon 1)")
     parser.add_argument("--patrol", action="store_true", help="Run full autonomous patrol: mine, recon, scan, and generate reports")
     parser.add_argument("--max-scans", type=int, default=3, help="Maximum repositories to clone/scan in --patrol mode")
+    parser.add_argument("--max-web2-scans", type=int, default=3, help="Maximum Web2 domains to probe in --patrol mode")
     parser.add_argument("--min-score", type=int, default=35, help="Minimum actionability score in --patrol mode")
     parser.add_argument("--include-kyc", action="store_true", help="Allow scanning KYC-gated targets in --patrol mode")
     parser.add_argument("--force-rescan", action="store_true", help="Rescan repos even if GitHub pushed_at is unchanged")
@@ -509,6 +595,7 @@ def main():
     if args.patrol:
         run_patrol(
             max_scans=args.max_scans,
+            max_web2_scans=args.max_web2_scans,
             min_score=args.min_score,
             include_kyc=args.include_kyc,
             force_rescan=args.force_rescan,

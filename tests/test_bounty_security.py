@@ -324,6 +324,90 @@ class TestBountySecurityHardening(unittest.TestCase):
             ) = old_paths
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_web2_miners_parse_and_exclude_out_of_scope(self):
+        from sources.web2_bounty_miner import BugcrowdMiner, HackerOneMiner, YesWeHackMiner
+
+        h1_data = [{
+            "handle": "anthropic",
+            "name": "Anthropic",
+            "offers_bounties": True,
+            "submission_state": "open",
+            "response_efficiency_percentage": 95,
+            "url": "https://hackerone.com/anthropic",
+            "targets": {
+                "in_scope": [
+                    {"asset_identifier": "*.anthropic.com", "eligible_for_bounty": True, "max_severity": "critical"},
+                    {"asset_identifier": "status.anthropic.com", "eligible_for_bounty": True, "max_severity": "medium"},
+                ],
+                "out_of_scope": [{"asset_identifier": "status.anthropic.com"}],
+            },
+        }]
+        h1_res = HackerOneMiner().parse_programs(h1_data)
+        self.assertEqual(len(h1_res), 1)
+        self.assertEqual(h1_res[0]["wildcard_domains"], ["anthropic.com"])
+        self.assertNotIn("status.anthropic.com", h1_res[0]["in_scope_domains"])
+        self.assertIn("status.anthropic.com", h1_res[0]["out_of_scope_domains"])
+
+        bc_res = BugcrowdMiner().parse_programs([{
+            "name": "Acme Corp",
+            "url": "https://bugcrowd.com/engagements/acme",
+            "max_payout": 7500,
+            "targets": {"in_scope": [{"uri": "https://api.acme.com/"}], "out_of_scope": []},
+        }])
+        self.assertEqual(len(bc_res), 1)
+        self.assertEqual(bc_res[0]["reward_pool_usd"], 7500)
+
+        ywh_res = YesWeHackMiner().parse_programs([{
+            "id": "acme-ywh",
+            "name": "Acme EU",
+            "public": True,
+            "disabled": False,
+            "max_bounty": 5000,
+            "targets": {"in_scope": [{"target": "https://app.acme.eu"}], "out_of_scope": []},
+        }])
+        self.assertEqual(len(ywh_res), 1)
+        self.assertEqual(ywh_res[0]["in_scope_domains"], ["app.acme.eu"])
+
+    def test_web2_recon_scope_and_takeover_detection(self):
+        from core import web2_recon
+
+        self.assertTrue(web2_recon.is_in_scope_host("api.anthropic.com", ["anthropic.com"], [], ["status.anthropic.com"]))
+        self.assertFalse(web2_recon.is_in_scope_host("status.anthropic.com", ["anthropic.com"], [], ["status.anthropic.com"]))
+        self.assertFalse(web2_recon.is_in_scope_host("evil.com", ["anthropic.com"], [], []))
+
+        takeover = web2_recon.check_dangling_cname("old.example.com", ["unclaimed-app.herokuapp.com"])
+        self.assertIsNotNone(takeover)
+        self.assertEqual(takeover["provider"], "Heroku")
+
+        target = {"wildcard_domains": ["example.com"], "in_scope_domains": [], "out_of_scope_domains": ["blocked.example.com"]}
+        with mock.patch.object(web2_recon, "fetch_passive_subdomains", return_value={"subdomains": ["blocked.example.com", "dev.example.com"]}), \
+             mock.patch.object(web2_recon, "fetch_cname_records", return_value=["dead-app.github.io"]), \
+             mock.patch.object(web2_recon, "probe_http_host", return_value={"host": "dev.example.com", "url": "https://dev.example.com/", "alive": True, "status": 404, "title": "Not Found", "server": "GitHub.com", "notes": ["TAKEOVER_HTTP_FINGERPRINT"]}):
+            res = web2_recon.run_web2_surface_scan(target, max_subdomains=5)
+        self.assertEqual(res["discovered_subdomains"], ["dev.example.com"])
+        self.assertEqual(len(res["findings"]), 1)
+        self.assertEqual(res["findings"][0]["pattern_id"], "WEB2-TAKEOVER-01")
+
+    def test_scanner_web2_sast_and_secret_masking(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            py_file = tmp / "app.py"
+            fake_ant = "sk-ant-" + "api03_test_secret_value_1234567890"
+            py_file.write_text(
+                "import subprocess\n"
+                "subprocess.run(cmd, shell=True)\n"
+                f'KEY = "{fake_ant}"\n',
+                encoding="utf-8",
+            )
+            scanner = VulnerabilityScanner()
+            findings = scanner.scan_directory(tmp)
+            ids = {f["pattern_id"]: f for f in findings}
+            self.assertIn("WEB-01", ids)
+            self.assertIn("LEAK-01", ids)
+            self.assertNotIn(fake_ant, ids["LEAK-01"]["snippet"])
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
 
 if __name__ == "__main__":
     unittest.main()

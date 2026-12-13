@@ -33,31 +33,39 @@ class QueueManager:
         with open(path, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2)
 
-    def attach_wallet(self, chain):
-        chain_lower = chain.lower()
+    def attach_wallet(self, chain, platform=""):
+        plat_low = (platform or "").lower()
+        chain_lower = (chain or "").lower()
+        if plat_low in ("hackerone", "bugcrowd", "yeswehack") or "web2" in chain_lower:
+            return {"network": "USD / Platform Escrow", "address": ""}
         if "solana" in chain_lower:
             return {"network": "Solana", "address": WALLETS["SOL"]}
-        elif "bitcoin" in chain_lower or "btc" in chain_lower:
+        if "bitcoin" in chain_lower or "btc" in chain_lower:
             return {"network": "Bitcoin (Taproot)", "address": WALLETS["BTC"]}
-        else:
-            return {"network": "Ethereum / EVM", "address": WALLETS["ETH"]}
+        return {"network": "Ethereum / EVM", "address": WALLETS["ETH"]}
 
     def calculate_actionability_score(self, target):
         """
-        Score from 0 - 100 based on feasibility & payout speed:
-        - Active competition with upcoming deadline: +40 (Guaranteed payout pool)
-        - Direct GitHub repo available: +25
+        Score from 0 - 100 based on feasibility & payout potential (Web3 + Web2):
+        - Active competition/contest OR wildcard web scope (*.domain): +40
+        - Direct GitHub SOURCE_CODE repo OR >=3 in-scope web/API targets: +25
         - No KYC required: +20
-        - Reward pool > $100k: +15
+        - High reward tier (>= $100k Web3, >= $10k Web2): +15
         """
         score = 0
-        if "competition" in target["kind"].lower() or "contest" in target["kind"].lower():
+        kind_low = str(target.get("kind") or "").lower()
+        wildcards = target.get("wildcard_domains") or []
+        in_domains = target.get("in_scope_domains") or []
+        is_web2 = "web2" in kind_low or str(target.get("platform") or "").lower() in ("hackerone", "bugcrowd", "yeswehack")
+
+        if "competition" in kind_low or "contest" in kind_low or len(wildcards) > 0:
             score += 40
-        if target.get("github_repo"):
+        if target.get("github_repo") or len(in_domains) >= 3:
             score += 25
         if not target.get("requires_kyc", False):
             score += 20
-        if target.get("reward_pool_usd", 0) >= 100000:
+        threshold = 10000 if is_web2 else 100000
+        if int(target.get("reward_pool_usd") or 0) >= threshold:
             score += 15
         return score
 
@@ -79,7 +87,7 @@ class QueueManager:
 
             tid = target["id"]
             seen_ids.add(tid)
-            target["payout_wallet"] = self.attach_wallet(target.get("chain", "Ethereum"))
+            target["payout_wallet"] = self.attach_wallet(target.get("chain", "Ethereum"), platform=target.get("platform", ""))
             target["actionability_score"] = self.calculate_actionability_score(target)
             target["last_seen"] = datetime.now(timezone.utc).isoformat()
 

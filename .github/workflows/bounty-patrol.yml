@@ -46,7 +46,7 @@ jobs:
           PAYOUT_ETH_ADDRESS: ${{ secrets.PAYOUT_ETH_ADDRESS }}
           PAYOUT_BTC_ADDRESS: ${{ secrets.PAYOUT_BTC_ADDRESS }}
           PAYOUT_SOL_ADDRESS: ${{ secrets.PAYOUT_SOL_ADDRESS }}
-        run: python autopilot.py --patrol --max-scans 3 --min-score 35
+        run: python autopilot.py --patrol --max-scans 3 --max-web2-scans 3 --min-score 35
 
       - name: Proactively Notify via GitHub Issue (Deduplicated)
         env:
