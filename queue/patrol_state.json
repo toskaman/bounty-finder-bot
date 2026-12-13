@@ -92,9 +92,50 @@
       "critical_high": 0,
       "top_finding": null,
       "report_path": ""
+    },
+    "hackerone_cloudflare": {
+      "name": "Cloudflare Public Bug Bounty",
+      "github_repo": "https://github.com/cloudflare/vinext",
+      "pushed_at": "2026-12-13T14:43:29Z",
+      "last_scanned_utc": "2026-12-13T17:53:06.853129+00:00",
+      "findings_total": 3,
+      "critical_high": 0,
+      "top_finding": {
+        "pattern_id": "WEB-03",
+        "cwe": "CWE-95",
+        "title": "Dynamic Code Evaluation (eval / new Function)",
+        "severity": "MEDIUM",
+        "file": "router.ts",
+        "line": 4600,
+        "description": "Dynamic code evaluation can escalate to RCE or XSS if user-controlled data reaches it.",
+        "remediation": "Replace dynamic eval/Function constructs with static parsers or explicit dispatch.",
+        "snippet": "drives navigations through\n// `browser.eval('next.router.push(...)')` and then reads",
+        "rel_path": "packages/vinext/src/shims/router.ts"
+      },
+      "report_path": ""
+    },
+    "hackerone_exodus": {
+      "name": "Exodus",
+      "github_repo": "https://github.com/ExodusOSS/bytes",
+      "pushed_at": "2026-09-22T13:17:20Z",
+      "last_scanned_utc": "2026-12-13T17:53:06.853129+00:00",
+      "findings_total": 0,
+      "critical_high": 0,
+      "top_finding": null,
+      "report_path": ""
+    },
+    "hackerone_okg": {
+      "name": "OKG",
+      "github_repo": "https://github.com/okx/go-wallet-sdk",
+      "pushed_at": "2026-09-29T07:44:14Z",
+      "last_scanned_utc": "2026-12-13T17:53:06.853129+00:00",
+      "findings_total": 0,
+      "critical_high": 0,
+      "top_finding": null,
+      "report_path": ""
     }
   },
-  "last_patrol_utc": "2026-12-13T17:48:21.774160+00:00",
+  "last_patrol_utc": "2026-12-13T17:53:06.853129+00:00",
   "source_statuses": {
     "Cantina": {
       "source": "Cantina",
@@ -155,6 +196,30 @@
       "last_probed_utc": "2026-12-13T17:48:21.774160+00:00",
       "subdomains": 20,
       "live_hosts": 4,
+      "findings": 0,
+      "report_path": ""
+    },
+    "hackerone_mercadolibre": {
+      "name": "MercadoLibre",
+      "last_probed_utc": "2026-12-13T17:53:06.853129+00:00",
+      "subdomains": 8,
+      "live_hosts": 7,
+      "findings": 0,
+      "report_path": ""
+    },
+    "hackerone_goldmansachs": {
+      "name": "Goldman Sachs",
+      "last_probed_utc": "2026-12-13T17:53:06.853129+00:00",
+      "subdomains": 8,
+      "live_hosts": 0,
+      "findings": 0,
+      "report_path": ""
+    },
+    "hackerone_playtika": {
+      "name": "Playtika",
+      "last_probed_utc": "2026-12-13T17:53:06.853129+00:00",
+      "subdomains": 8,
+      "live_hosts": 1,
       "findings": 0,
       "report_path": ""
     }
