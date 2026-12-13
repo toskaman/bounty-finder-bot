@@ -192,6 +192,138 @@ class TestBountySecurityHardening(unittest.TestCase):
         rels = {e["relation"] for e in graph}
         self.assertTrue({"HAS_SUBDOMAIN", "RESOLVES_TO_IP", "USES_MX", "SECURITY_CONTACT", "HOSTS_REPO", "PRESENT_ON_GITHUB"}.issubset(rels))
 
+    def test_cantina_json_parsing_filters_ended_and_keeps_live(self):
+        from sources.cantina_miner import CantinaMiner
+
+        payload = (
+            '{"items":['
+            '{"id":"11111111-1111-1111-1111-111111111111","name":"Ended Contest",'
+            '"url":"https://cantina.xyz/competitions/11111111-1111-1111-1111-111111111111",'
+            '"status":"escalations_ended","totalRewardPot":"50000","kycRequired":true,"kind":"public_contest"},'
+            '{"id":"22222222-2222-2222-2222-222222222222","name":"Uniswap","url":"https://cantina.xyz/bounties/22222222-2222-2222-2222-222222222222",'
+            '"company":{"name":"Uniswap","github":"Uniswap/v4-core"},"status":"live","totalRewardPot":"15500000",'
+            '"currencyCode":"USDC","kycRequired":false,"kind":"bug_bounty"}'
+            ']}'
+        ).replace('"', '\\"')
+        miner = CantinaMiner(resolve_repos=False)
+        targets = miner.parse_html(payload)
+        self.assertEqual(len(targets), 1)
+        self.assertEqual(targets[0]["name"], "Uniswap")
+        self.assertEqual(targets[0]["reward_pool_usd"], 15500000)
+        self.assertEqual(targets[0]["github_repo"], "https://github.com/Uniswap/v4-core")
+        self.assertFalse(targets[0]["requires_kyc"])
+
+    def test_code4rena_parser_extracts_live_and_skips_completed(self):
+        from sources.code4rena_miner import Code4renaMiner
+
+        html = (
+            '19:{"auditType":"Audit","formattedAmount":"$$22,000 in USDC","repo":"https://github.com/code-423n4/old","slug":"2026-old","status":"Completed","title":"OldProto"}\n'
+            '1a:{"auditType":"Audit","formattedAmount":"$$120,000 in USDC","repo":"https://github.com/code-423n4/2026-12-live","slug":"2026-12-live","status":"Live","title":"LiveProto","league":"Base"}'
+        ).replace('"', '\\"')
+        miner = Code4renaMiner()
+        targets = miner.parse_html(html)
+        self.assertEqual(len(targets), 1)
+        self.assertEqual(targets[0]["name"], "LiveProto")
+        self.assertEqual(targets[0]["reward_pool_usd"], 120000)
+        self.assertEqual(targets[0]["chain"], "Base")
+        self.assertEqual(targets[0]["github_repo"], "https://github.com/code-423n4/2026-12-live")
+
+    def test_queue_manager_retires_stale_targets_on_healthy_refresh(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            old_disc = qm_mod.DISCOVERED_FILE
+            old_prio = qm_mod.PRIORITY_QUEUE_FILE
+            qm_mod.DISCOVERED_FILE = tmp / "disc.json"
+            qm_mod.PRIORITY_QUEUE_FILE = tmp / "prio.json"
+            qm = qm_mod.QueueManager()
+            qm.sync([{"id": "cantina_old", "platform": "Cantina", "name": "Old", "kind": "Audit Contest", "reward_pool_usd": 50000, "chain": "Ethereum", "status": "live"}])
+            self.assertEqual(len(qm.priority_queue), 1)
+            stats = qm.sync([], healthy_platforms=["Cantina"])
+            self.assertEqual(stats["retired_count"], 1)
+            self.assertEqual(len(qm.priority_queue), 0)
+        finally:
+            qm_mod.DISCOVERED_FILE = old_disc
+            qm_mod.PRIORITY_QUEUE_FILE = old_prio
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_scanner_excludes_test_and_mock_dirs_by_default(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            (tmp / "src").mkdir()
+            (tmp / "test").mkdir()
+            (tmp / "src" / "Vault.sol").write_text("uint x = pool.slot0();", encoding="utf-8")
+            (tmp / "test" / "Vault.t.sol").write_text("uint y = pool.slot0();", encoding="utf-8")
+            scanner = VulnerabilityScanner()
+            prod_only = scanner.scan_directory(tmp)
+            with_tests = scanner.scan_directory(tmp, include_tests=True)
+            self.assertEqual(len(prod_only), 1)
+            self.assertEqual(len(with_tests), 2)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_patrol_end_to_end_offline(self):
+        import autopilot
+
+        tmp = Path(tempfile.mkdtemp())
+        repo_dir = tmp / "repo_src"
+        repo_dir.mkdir()
+        (repo_dir / "Vault.sol").write_text("uint price = pool.slot0();", encoding="utf-8")
+
+        try:
+            old_paths = (
+                qm_mod.DISCOVERED_FILE,
+                qm_mod.PRIORITY_QUEUE_FILE,
+                rg_mod.REPORTS_DIR,
+                autopilot.PATROL_STATE_FILE,
+                autopilot.PATROL_SUMMARY_FILE,
+                autopilot.DISPATCH_BODY_FILE,
+                autopilot.DISPATCH_META_FILE,
+            )
+            qm_mod.DISCOVERED_FILE = tmp / "disc.json"
+            qm_mod.PRIORITY_QUEUE_FILE = tmp / "prio.json"
+            rg_mod.REPORTS_DIR = tmp
+            autopilot.PATROL_STATE_FILE = tmp / "patrol_state.json"
+            autopilot.PATROL_SUMMARY_FILE = tmp / "latest_patrol_summary.md"
+            autopilot.DISPATCH_BODY_FILE = tmp / "high_priority_dispatch.md"
+            autopilot.DISPATCH_META_FILE = tmp / "high_priority_dispatch.json"
+
+            fake_targets = [{
+                "id": "cantina_live_test",
+                "platform": "Cantina",
+                "name": "TestVault",
+                "kind": "Competition / Audit Contest",
+                "reward_pool_usd": 150000,
+                "currency": "USDC",
+                "chain": "Ethereum / EVM",
+                "status": "live",
+                "url": "https://cantina.xyz/competitions/test",
+                "github_repo": "https://github.com/example/vault",
+                "requires_kyc": False,
+            }]
+            fake_statuses = {"Cantina": {"source": "Cantina", "status": STATUS_OK, "count": 1}}
+            fake_recon = {"domain": "cantina.xyz", "crt_sh": {"status": STATUS_OK, "subdomains": []}, "dns_doh": {"status": STATUS_OK, "records": {}}, "security_txt": {"status": STATUS_OK, "fields": {}}, "github_meta": {"status": STATUS_OK, "meta": {"pushed_at": "2026-12-13T00:00:00Z"}}, "dev_footprint": {"status": STATUS_OK, "platforms": {}}, "osint_graph": []}
+
+            with mock.patch.object(autopilot, "_collect_mined_targets", return_value=(fake_targets, fake_statuses, ["Cantina"])), \
+                 mock.patch.object(autopilot, "run_passive_recon", return_value=fake_recon), \
+                 mock.patch.object(autopilot, "_resolve_scan_dir", return_value=repo_dir):
+                res = autopilot.run_patrol(max_scans=1, min_score=35)
+
+            self.assertEqual(len(res["reports"]), 1)
+            self.assertTrue(autopilot.PATROL_SUMMARY_FILE.exists())
+            self.assertTrue(autopilot.DISPATCH_BODY_FILE.exists())
+            self.assertTrue(autopilot.DISPATCH_META_FILE.exists())
+        finally:
+            (
+                qm_mod.DISCOVERED_FILE,
+                qm_mod.PRIORITY_QUEUE_FILE,
+                rg_mod.REPORTS_DIR,
+                autopilot.PATROL_STATE_FILE,
+                autopilot.PATROL_SUMMARY_FILE,
+                autopilot.DISPATCH_BODY_FILE,
+                autopilot.DISPATCH_META_FILE,
+            ) = old_paths
+            shutil.rmtree(tmp, ignore_errors=True)
+
 
 if __name__ == "__main__":
     unittest.main()

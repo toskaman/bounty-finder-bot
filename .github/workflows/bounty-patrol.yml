@@ -1,0 +1,84 @@
+name: BountyFinder Autonomous Patrol & Dispatch
+
+on:
+  schedule:
+    # Autonomous hunt every 12 hours (safe cadence)
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths:
+      - "autopilot.py"
+      - "config.py"
+      - "core/**"
+      - "sources/**"
+      - ".github/workflows/bounty-patrol.yml"
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  patrol-and-scan:
+    name: Mine Live Bounties, Scan Contracts & Dispatch Alerts
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout BountyFinder Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.11"
+
+      - name: Install Runtime Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Offline Unit & Security Tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Execute Autonomous Bounty Patrol
+        env:
+          PAYOUT_ETH_ADDRESS: ${{ secrets.PAYOUT_ETH_ADDRESS }}
+          PAYOUT_BTC_ADDRESS: ${{ secrets.PAYOUT_BTC_ADDRESS }}
+          PAYOUT_SOL_ADDRESS: ${{ secrets.PAYOUT_SOL_ADDRESS }}
+        run: python autopilot.py --patrol --max-scans 3 --min-score 35
+
+      - name: Proactively Notify via GitHub Issue (Deduplicated)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f reports/high_priority_dispatch.md ] && [ -f reports/high_priority_dispatch.json ]; then
+            DISPATCH_TITLE=$(python -c 'import json; print(json.load(open("reports/high_priority_dispatch.json"))["title"])')
+            TARGET_ID=$(python -c 'import json; print(json.load(open("reports/high_priority_dispatch.json"))["target_id"])')
+            echo "[*] Top dispatch: $DISPATCH_TITLE (target=$TARGET_ID)"
+            EXISTING=$(gh issue list --state all --search "$TARGET_ID" --json number --jq 'length')
+            if [ "$EXISTING" -eq 0 ]; then
+              EXISTING=$(gh issue list --state all --search "$DISPATCH_TITLE" --json number --jq 'length')
+            fi
+            if [ "$EXISTING" -eq 0 ]; then
+              echo "[*] Opening GitHub Issue alert for new high-priority finding..."
+              gh issue create --title "$DISPATCH_TITLE" --body-file reports/high_priority_dispatch.md
+            else
+              echo "[*] Dispatch alert already exists. Skipping duplicate issue."
+            fi
+          else
+            echo "[*] No new high-priority findings in this patrol window."
+          fi
+
+      - name: Commit & Push Updated Queue and Reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add queue/ reports/
+          if git diff --staged --quiet; then
+            echo "[*] No queue or report updates to commit."
+            exit 0
+          fi
+          git commit -m "chore(patrol): autonomous bounty mine, scan & report sync [skip ci]"
+          git pull --rebase origin master || true
+          git push origin HEAD:master

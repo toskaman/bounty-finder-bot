@@ -61,10 +61,11 @@ class QueueManager:
             score += 15
         return score
 
-    def sync(self, new_targets):
+    def sync(self, new_targets, healthy_platforms=None):
         logger.info(f"Syncing {len(new_targets)} mined targets into queue...")
-        
+
         discovered_map = {t["id"]: t for t in self.discovered}
+        seen_ids = set()
         new_count = 0
         updated_count = 0
 
@@ -77,6 +78,7 @@ class QueueManager:
                 target["github_repo"] = None
 
             tid = target["id"]
+            seen_ids.add(tid)
             target["payout_wallet"] = self.attach_wallet(target.get("chain", "Ethereum"))
             target["actionability_score"] = self.calculate_actionability_score(target)
             target["last_seen"] = datetime.now(timezone.utc).isoformat()
@@ -85,25 +87,38 @@ class QueueManager:
                 discovered_map[tid] = target
                 new_count += 1
             else:
-                # Update existing target info
                 discovered_map[tid].update(target)
                 updated_count += 1
+
+        # Retire stale entries for platforms that completed a healthy refresh
+        retired_count = 0
+        if healthy_platforms:
+            healthy_low = {str(p).strip().lower() for p in healthy_platforms if p}
+            for tid, item in discovered_map.items():
+                plat = str(item.get("platform") or "").strip().lower()
+                if plat in healthy_low and tid not in seen_ids and item.get("status") in ("live", "active", "upcoming"):
+                    item["status"] = "ended"
+                    retired_count += 1
 
         self.discovered = list(discovered_map.values())
         self._save_json(DISCOVERED_FILE, self.discovered)
 
-        # Build priority queue: Filter out invalid, sort by actionability_score then reward
-        priority = [t for t in self.discovered if t.get("status") in ["live", "active"]]
+        # Build priority queue: Filter out inactive/ended, sort by actionability_score then reward
+        priority = [t for t in self.discovered if t.get("status") in ["live", "active", "upcoming"]]
         priority.sort(key=lambda x: (x.get("actionability_score", 0), x.get("reward_pool_usd", 0)), reverse=True)
-        
+
         self.priority_queue = priority
         self._save_json(PRIORITY_QUEUE_FILE, self.priority_queue)
 
-        logger.info(f"Sync Complete: {new_count} new, {updated_count} updated. {len(self.priority_queue)} priority targets.")
+        logger.info(
+            f"Sync Complete: {new_count} new, {updated_count} updated, "
+            f"{retired_count} retired. {len(self.priority_queue)} priority targets."
+        )
         return {
             "total_discovered": len(self.discovered),
             "new_count": new_count,
-            "priority_count": len(self.priority_queue)
+            "retired_count": retired_count,
+            "priority_count": len(self.priority_queue),
         }
 
 if __name__ == "__main__":

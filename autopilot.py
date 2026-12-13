@@ -1,71 +1,104 @@
-"""
+﻿"""
 Bounty Finder Bot - Autonomous CLI Engine
 Discovers genuine, high-payout Web3 bug bounties and audit contests.
 No manual logins or KYC traps.
 """
-import sys
-import os
 import argparse
+from datetime import datetime, timezone
+import json
 import logging
-import subprocess
+import os
 from pathlib import Path
+import subprocess
+import sys
 from tabulate import tabulate
 
 # Ensure UTF-8 output on Windows
 if sys.platform == "win32":
     try:
-        sys.stdout.reconfigure(encoding='utf-8')
+        sys.stdout.reconfigure(encoding="utf-8")
     except Exception:
         pass
 
-from config import WALLETS, PRIORITY_QUEUE_FILE, DISCOVERED_FILE, WORKSPACE_DIR
-from sources.cantina_miner import CantinaMiner
-from sources.immunefi_miner import ImmunefiMiner
+from config import (
+    DISCOVERED_FILE,
+    DISPATCH_BODY_FILE,
+    DISPATCH_META_FILE,
+    PATROL_STATE_FILE,
+    PATROL_SUMMARY_FILE,
+    PRIORITY_QUEUE_FILE,
+    WALLETS,
+    WORKSPACE_DIR,
+)
+from core.osint_recon import run_passive_recon
 from core.queue_manager import QueueManager
-from core.vulnerability_scanner import VulnerabilityScanner
 from core.report_generator import ReportGenerator
-from core.security import redact_secrets, safe_slug, validate_github_repo_url
+from core.security import STATUS_NO_RESULTS, STATUS_OK, redact_secrets, safe_slug, validate_github_repo_url
+from core.vulnerability_scanner import VulnerabilityScanner
+from sources.cantina_miner import CantinaMiner
+from sources.code4rena_miner import Code4renaMiner
+from sources.immunefi_miner import ImmunefiMiner
 
 # Setup logging
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-    datefmt="%H:%M:%S"
+    datefmt="%H:%M:%S",
 )
 logger = logging.getLogger("BountyFinderBot")
 
-def run_mine():
-    print("\n" + "="*70)
+_HEALTHY_REFRESH_STATUSES = frozenset({STATUS_OK, STATUS_NO_RESULTS})
+
+
+def _collect_mined_targets():
+    """Run all configured miners and return (targets, miner_statuses, healthy_platforms)."""
+    miners = [
+        ("Cantina", CantinaMiner()),
+        ("Code4rena", Code4renaMiner()),
+        ("Immunefi", ImmunefiMiner()),
+    ]
+    all_targets = []
+    statuses = {}
+    healthy_platforms = []
+
+    for label, miner in miners:
+        try:
+            items = miner.mine()
+            all_targets.extend(items)
+            st = dict(getattr(miner, "last_status", {"source": label, "status": STATUS_NO_RESULTS, "count": 0}))
+        except Exception as e:
+            logger.error(f"{label} mining error: {redact_secrets(str(e))}")
+            st = {"source": label, "status": "error", "count": 0, "detail": redact_secrets(str(e))}
+        statuses[label] = st
+        if st.get("status") in _HEALTHY_REFRESH_STATUSES:
+            healthy_platforms.append(label)
+
+    return all_targets, statuses, healthy_platforms
+
+
+def run_mine(show_list=True):
+    print("\n" + "=" * 70)
     print("[BOUNTY FINDER BOT] INITIATING DEEP WEB3 BOUNTY MINING...")
-    print("="*70 + "\n")
+    print("=" * 70 + "\n")
 
     qm = QueueManager()
-    all_targets = []
+    all_targets, statuses, healthy_platforms = _collect_mined_targets()
 
-    # 1. Mine Cantina (Live Competitions & Bug Bounties)
-    cantina = CantinaMiner()
-    try:
-        c_targets = cantina.mine()
-        all_targets.extend(c_targets)
-    except Exception as e:
-        logger.error(f"Cantina mining error: {redact_secrets(str(e))}")
+    stats = qm.sync(all_targets, healthy_platforms=healthy_platforms)
+    health_parts = [f"{k}={v.get('status')} ({v.get('count', 0)})" for k, v in statuses.items()]
+    print("\n" + "-" * 70)
+    print(f"[*] SOURCE HEALTH: {' | '.join(health_parts)}")
+    print(
+        f"[OK] MINING COMPLETED: {stats['new_count']} New | "
+        f"{stats.get('retired_count', 0)} Retired | "
+        f"{stats['priority_count']} Active Priority Targets Ranked."
+    )
+    print("-" * 70)
 
-    # 2. Mine Immunefi (Solana & EVM High-Reward Programs)
-    immunefi = ImmunefiMiner()
-    try:
-        i_targets = immunefi.mine()
-        all_targets.extend(i_targets)
-    except Exception as e:
-        logger.error(f"Immunefi mining error: {redact_secrets(str(e))}")
+    if show_list:
+        run_list()
+    return qm, statuses, stats
 
-    # 3. Sync & Rank
-    stats = qm.sync(all_targets)
-    print("\n" + "-"*70)
-    print(f"[*] SOURCE HEALTH: Cantina={cantina.last_status['status']} ({cantina.last_status['count']}) | Immunefi={immunefi.last_status['status']} ({immunefi.last_status['count']})")
-    print(f"[OK] MINING COMPLETED: {stats['new_count']} New | {stats['priority_count']} Active Priority Targets Ranked.")
-    print("-"*70)
-
-    run_list()
 
 def run_list():
     qm = QueueManager()
@@ -85,7 +118,7 @@ def run_list():
             f"${t.get('reward_pool_usd', 0):,}",
             t.get("chain", "Multi")[:10],
             f"{t.get('actionability_score', 0)}/100",
-            wallet_net[:10]
+            wallet_net[:10],
         ])
 
     headers = ["#", "Protocol Name", "Type", "Reward Pool", "Chain", "Score", "Payout To"]
@@ -93,20 +126,60 @@ def run_list():
     print("\n[*] Tip: Run 'python autopilot.py --target 1' to view full scope & submission details.")
     print("[*] Tip: Run 'python autopilot.py --scan 1' to run automated invariant bug scan.\n")
 
-def run_target(target_index):
+
+def _get_target_by_index(target_index):
     qm = QueueManager()
     queue = qm.priority_queue
-
     try:
         idx = int(target_index) - 1
-        target = queue[idx]
+        if idx < 0:
+            raise IndexError
+        return queue[idx]
     except Exception:
         print(f"[ERROR] Invalid target index: {target_index}. Must be between 1 and {len(queue)}.")
+        return None
+
+
+def _resolve_scan_dir(target):
+    """Return local path for target's GitHub repo, shallow-cloning if needed."""
+    repo_url = target.get("github_repo")
+    if not repo_url:
+        print(f"[ERROR] No GitHub repository linked for {target.get('name')}.")
+        return None
+    if not validate_github_repo_url(repo_url):
+        print(f"[ERROR] Refusing unsafe repository URL for {target.get('name')}: {repo_url}")
+        return None
+
+    repo_slug = safe_slug(repo_url.rstrip("/").split("/")[-1], fallback="target_repo")
+    local_base = os.environ.get("LOCAL_REPOS_DIR")
+    local_candidate = Path(local_base) / repo_slug if local_base else None
+    if local_candidate and local_candidate.exists():
+        print(f"[+] Found existing local repository: {local_candidate}")
+        return local_candidate
+
+    scan_dir = WORKSPACE_DIR / repo_slug
+    if not scan_dir.exists():
+        print(f"[+] Cloning {repo_url} into {scan_dir}...")
+        try:
+            subprocess.run(
+                ["git", "clone", "--depth", "1", "--", repo_url, str(scan_dir)],
+                check=True,
+                timeout=120,
+            )
+        except Exception as e:
+            print(f"[ERROR] Git clone failed: {redact_secrets(str(e))}")
+            return None
+    return scan_dir
+
+
+def run_target(target_index):
+    target = _get_target_by_index(target_index)
+    if not target:
         return
 
-    print("\n" + "="*70)
+    print("\n" + "=" * 70)
     print(f"[TARGET INSPECTION] {target.get('name').upper()}")
-    print("="*70)
+    print("=" * 70)
     print(f"• Platform:       {target.get('platform')}")
     print(f"• Type:           {target.get('kind')}")
     print(f"• Reward Pool:    ${target.get('reward_pool_usd', 0):,} {target.get('currency')}")
@@ -114,59 +187,31 @@ def run_target(target_index):
     print(f"• Action Score:   {target.get('actionability_score')}/100")
     print(f"• Target URL:     {target.get('url')}")
     print(f"• GitHub Repo:    {target.get('github_repo', 'N/A')}")
-    print(f"• Assigned Payout Wallet:")
+    print("• Assigned Payout Wallet:")
     print(f"    Network: {target.get('payout_wallet', {}).get('network')}")
-    print(f"    Address: {target.get('payout_wallet', {}).get('address')}")
-    print("="*70 + "\n")
+    print(f"    Address: {target.get('payout_wallet', {}).get('address') or '(unset in env)'}")
+    print("=" * 70 + "\n")
 
-def run_scan(target_index):
-    qm = QueueManager()
-    queue = qm.priority_queue
 
-    try:
-        idx = int(target_index) - 1
-        target = queue[idx]
-    except Exception:
-        print(f"[ERROR] Invalid target index: {target_index}. Must be between 1 and {len(queue)}.")
-        return
+def run_scan(target_index, include_tests=False):
+    target = _get_target_by_index(target_index)
+    if not target:
+        return []
 
-    repo_url = target.get("github_repo")
-    if not repo_url:
-        print(f"[ERROR] No GitHub repository linked for {target.get('name')}.")
-        return
-    if not validate_github_repo_url(repo_url):
-        print(f"[ERROR] Refusing unsafe repository URL for {target.get('name')}: {repo_url}")
-        return
-
-    print("\n" + "="*70)
+    print("\n" + "=" * 70)
     print(f"[VULNERABILITY SCANNER] TARGET: {target.get('name').upper()}")
-    print("="*70)
+    print("=" * 70)
 
-    repo_slug = safe_slug(repo_url.rstrip("/").split("/")[-1], fallback="target_repo")
-    local_base = os.environ.get("LOCAL_REPOS_DIR")
-    local_candidate = Path(local_base) / repo_slug if local_base else None
-    scan_dir = None
-
-    if local_candidate and local_candidate.exists():
-        print(f"[+] Found existing local repository: {local_candidate}")
-        scan_dir = local_candidate
-    else:
-        # Clone into workspace using safe directory name & `--` end-of-options delimiter
-        scan_dir = WORKSPACE_DIR / repo_slug
-        if not scan_dir.exists():
-            print(f"[+] Cloning {repo_url} into {scan_dir}...")
-            try:
-                subprocess.run(["git", "clone", "--depth", "1", "--", repo_url, str(scan_dir)], check=True)
-            except Exception as e:
-                print(f"[ERROR] Git clone failed: {redact_secrets(str(e))}")
-                return
+    scan_dir = _resolve_scan_dir(target)
+    if not scan_dir:
+        return []
 
     scanner = VulnerabilityScanner()
-    findings = scanner.scan_directory(scan_dir)
+    findings = scanner.scan_directory(scan_dir, include_tests=include_tests)
 
-    print("\n" + "-"*70)
+    print("\n" + "-" * 70)
     print(f"[SCAN RESULTS] Found {len(findings)} Potential Invariant Violations in {scan_dir.name}:")
-    print("-"*70)
+    print("-" * 70)
 
     if not findings:
         print("No immediate pattern matches found.")
@@ -177,28 +222,24 @@ def run_scan(target_index):
                 f"#{i}",
                 f.get("severity"),
                 f.get("pattern_id", "") + (f" ({f['cwe']})" if f.get("cwe") else ""),
-                f.get("file"),
+                f.get("rel_path") or f.get("file"),
                 f"L{f.get('line')}",
-                f.get("title")[:40]
+                f.get("title")[:40],
             ])
         print(tabulate(finding_rows, headers=["#", "Severity", "Rule / CWE", "File", "Line", "Vulnerability Pattern"], tablefmt="grid"))
         print(f"\n[*] Total findings identified: {len(findings)} (showing top 15).")
-    print("="*70 + "\n")
+    print("=" * 70 + "\n")
+    return findings
+
 
 def run_recon(target_index):
-    from core.osint_recon import run_passive_recon
+    target = _get_target_by_index(target_index)
+    if not target:
+        return None
 
-    qm = QueueManager()
-    queue = qm.priority_queue
-    try:
-        target = queue[int(target_index) - 1]
-    except Exception:
-        print(f"[ERROR] Invalid target index: {target_index}. Must be between 1 and {len(queue)}.")
-        return
-
-    print("\n" + "="*70)
+    print("\n" + "=" * 70)
     print(f"[PASSIVE OSINT RECON] TARGET: {target.get('name', 'Unknown').upper()}")
-    print("="*70)
+    print("=" * 70)
     res = run_passive_recon(target)
     print(f"• Primary Domain: {res['domain'] or 'N/A'}")
     ct = res["crt_sh"]
@@ -213,29 +254,241 @@ def run_recon(target_index):
     gh = res["github_meta"]
     meta = gh.get("meta") or {}
     if meta:
-        print(f"• GitHub [{gh['status']}]: {meta.get('full_name')} | ★ {meta.get('stars')} | {meta.get('language')} | Last Push: {meta.get('pushed_at')}")
+        print(f"• GitHub [{gh['status']}]: {meta.get('full_name')} | Stars: {meta.get('stars')} | {meta.get('language')} | Last Push: {meta.get('pushed_at')}")
     else:
         print(f"• GitHub [{gh['status']}]: {gh.get('detail')}")
     dev = res.get("dev_footprint") or {}
     found_plats = [p for p, v in (dev.get("platforms") or {}).items() if v.get("found")]
     print(f"• Dev Footprint ({dev.get('handle') or 'N/A'}) [{dev.get('status')}]: {found_plats}")
     print(f"• OSINT Entity Graph: {len(res.get('osint_graph') or [])} correlated edges")
-    print("="*70 + "\n")
+    print("=" * 70 + "\n")
+    return res
+
+
+def _load_patrol_state():
+    if PATROL_STATE_FILE.exists():
+        try:
+            with open(PATROL_STATE_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                if isinstance(data, dict):
+                    return data
+        except Exception:
+            pass
+    return {"scanned_targets": {}, "last_patrol_utc": ""}
+
+
+def _save_patrol_state(state):
+    with open(PATROL_STATE_FILE, "w", encoding="utf-8") as f:
+        json.dump(state, f, indent=2)
+
+
+def run_patrol(max_scans=3, min_score=35, include_kyc=False, force_rescan=False):
+    """Autonomous end-to-end hunt: Mine -> Prioritize -> Recon & Clone Scan -> Reports & Dispatch."""
+    now_utc = datetime.now(timezone.utc)
+    now_iso = now_utc.isoformat()
+    print("\n" + "=" * 70)
+    print(f"[BOUNTY PATROL] AUTONOMOUS HUNT STARTED ({now_utc.strftime('%Y-%m-%d %H:%M UTC')})")
+    print("=" * 70)
+
+    qm, statuses, mine_stats = run_mine(show_list=False)
+    queue = qm.priority_queue
+    state = _load_patrol_state()
+    scanned_history = state.setdefault("scanned_targets", {})
+
+    # Pick targets with valid GitHub repos, prioritizing non-KYC & unscanned / recently pushed
+    candidates = [
+        t for t in queue
+        if t.get("github_repo") and int(t.get("actionability_score", 0)) >= min_score
+    ]
+    if not include_kyc:
+        non_kyc = [t for t in candidates if not t.get("requires_kyc", False)]
+        if non_kyc:
+            candidates = non_kyc
+
+    def _scan_priority(t):
+        hist = scanned_history.get(t["id"], {})
+        never_scanned = 1 if not hist else 0
+        return (never_scanned, int(t.get("actionability_score", 0)), int(t.get("reward_pool_usd", 0)))
+
+    candidates.sort(key=_scan_priority, reverse=True)
+
+    scanner = VulnerabilityScanner()
+    reporter = ReportGenerator()
+    scanned_summaries = []
+    generated_reports = []
+    seen_repos = set()
+
+    for target in candidates:
+        if len(scanned_summaries) >= max_scans:
+            break
+        repo_url = target.get("github_repo", "")
+        if not repo_url or repo_url in seen_repos:
+            continue
+        seen_repos.add(repo_url)
+
+        recon = run_passive_recon(target)
+        gh_meta = (recon.get("github_meta") or {}).get("meta") or {}
+        pushed_at = str(gh_meta.get("pushed_at") or "")
+        prev = scanned_history.get(target["id"]) or {}
+
+        # Skip redundant clone/scan if repo hasn't changed since last scan unless forced
+        if not force_rescan and prev and pushed_at and prev.get("pushed_at") == pushed_at:
+            logger.info(f"Skipping unchanged repo for {target['name']} (pushed_at={pushed_at}).")
+            scanned_summaries.append({
+                "target": target,
+                "recon": recon,
+                "findings_total": prev.get("findings_total", 0),
+                "critical_high": prev.get("critical_high", 0),
+                "top_finding": prev.get("top_finding"),
+                "report_path": prev.get("report_path", ""),
+                "skipped_unchanged": True,
+            })
+            continue
+
+        scan_dir = _resolve_scan_dir(target)
+        if not scan_dir:
+            continue
+
+        findings = scanner.scan_directory(scan_dir, include_tests=False)
+        crit_high = [f for f in findings if f.get("severity") in ("CRITICAL", "HIGH")]
+        top_finding = crit_high[0] if crit_high else (findings[0] if findings else None)
+        report_rel = ""
+
+        if crit_high:
+            top = crit_high[0]
+            rep_path = reporter.generate(target, {
+                "title": f"{top.get('pattern_id', 'INV')} - {top.get('title', 'Invariant Risk')}",
+                "severity": top.get("severity", "HIGH"),
+                "contract": top.get("rel_path") or top.get("file", "Contract"),
+                "line": top.get("line", "TBD"),
+                "description": (
+                    f"{top.get('description', '')}\n\n"
+                    f"**Automated Patrol Tally:** {len(crit_high)} HIGH/CRITICAL candidates "
+                    f"out of {len(findings)} total production-contract matches."
+                ),
+                "impact": f"Potential {top.get('cwe', 'smart contract')} invariant failure impacting ${target.get('reward_pool_usd', 0):,} {target.get('currency', 'USDC')} pool.",
+                "mitigation": top.get("remediation", "Verify manually and add invariant tests before disclosure."),
+                "snippet": top.get("snippet", ""),
+            })
+            report_rel = str(rep_path.relative_to(PATROL_SUMMARY_FILE.parent.parent)).replace("\\", "/")
+            generated_reports.append((target, top, len(crit_high), report_rel))
+
+        scanned_history[target["id"]] = {
+            "name": target.get("name"),
+            "github_repo": repo_url,
+            "pushed_at": pushed_at,
+            "last_scanned_utc": now_iso,
+            "findings_total": len(findings),
+            "critical_high": len(crit_high),
+            "top_finding": top_finding,
+            "report_path": report_rel,
+        }
+        scanned_summaries.append({
+            "target": target,
+            "recon": recon,
+            "findings_total": len(findings),
+            "critical_high": len(crit_high),
+            "top_finding": top_finding,
+            "report_path": report_rel,
+            "skipped_unchanged": False,
+        })
+
+    state["last_patrol_utc"] = now_iso
+    state["source_statuses"] = statuses
+    _save_patrol_state(state)
+
+    # Write patrol summary markdown
+    summary_lines = [
+        "# BountyFinder Autonomous Patrol Summary",
+        "",
+        f"- **Run Time (UTC):** {now_utc.strftime('%Y-%m-%d %H:%M UTC')}",
+        f"- **Active Priority Targets:** {len(queue)} (`{mine_stats['new_count']}` new, `{mine_stats.get('retired_count', 0)}` retired)",
+        "- **Source Health:** " + " | ".join(f"`{k}`={v.get('status')} ({v.get('count', 0)})" for k, v in statuses.items()),
+        "",
+        "## Top Scanned Targets",
+        "",
+        "| Protocol | Platform | Reward Pool | KYC | Repo | Critical/High Hits | Report |",
+        "|---|---|---:|:---:|---|---:|---|",
+    ]
+    for s in scanned_summaries:
+        t = s["target"]
+        rep_cell = f"`{s['report_path']}`" if s["report_path"] else "—"
+        note = " (cached)" if s.get("skipped_unchanged") else ""
+        summary_lines.append(
+            f"| {t.get('name')} | {t.get('platform')} | ${t.get('reward_pool_usd', 0):,} | "
+            f"{'Yes' if t.get('requires_kyc') else 'No'} | {t.get('github_repo')} | "
+            f"{s['critical_high']} / {s['findings_total']}{note} | {rep_cell} |"
+        )
+    if not scanned_summaries:
+        summary_lines.append("| (No eligible GitHub-backed targets scanned in this window) | — | — | — | — | 0 | — |")
+
+    summary_lines.extend(["", "## Top Priority Queue (Live)", ""])
+    for i, t in enumerate(queue[:10], 1):
+        summary_lines.append(
+            f"{i}. **{t.get('name')}** ({t.get('platform')}, {t.get('kind')}) — "
+            f"${t.get('reward_pool_usd', 0):,} {t.get('currency')} | Score: {t.get('actionability_score')}/100 | "
+            f"Repo: `{t.get('github_repo') or 'N/A'}`"
+        )
+    PATROL_SUMMARY_FILE.write_text("\n".join(summary_lines) + "\n", encoding="utf-8")
+
+    # Emit GitHub Issue dispatch artifact when new reports were generated OR brand-new targets discovered
+    new_reports = [r for r in generated_reports]
+    if new_reports:
+        top_target, top_f, ch_count, rep_rel = new_reports[0]
+        dispatch_title = (
+            f"🛡️ [BOUNTY PATROL]: {top_target.get('name')} "
+            f"({ch_count} HIGH/CRIT candidates | ${top_target.get('reward_pool_usd', 0):,})"
+        )
+        body_lines = [
+            f"## {top_target.get('name')} — Automated Bounty Patrol Findings",
+            "",
+            f"- **Program ID:** `{top_target.get('id')}`",
+            f"- **Platform:** {top_target.get('platform')} ({top_target.get('kind')})",
+            f"- **Reward Pool:** ${top_target.get('reward_pool_usd', 0):,} {top_target.get('currency')}",
+            f"- **Repository:** {top_target.get('github_repo')}",
+            f"- **Program URL:** {top_target.get('url')}",
+            f"- **Top Candidate:** `{top_f.get('pattern_id')}` ({top_f.get('cwe')}) in `{top_f.get('rel_path') or top_f.get('file')}` line {top_f.get('line')}",
+            f"- **Generated Report:** `{rep_rel}`",
+            "",
+            "> **Verification Required:** Static invariant candidates must be manually audited and proven with a Foundry/Anchor PoC before submission.",
+            "",
+            f"Full run details: `reports/latest_patrol_summary.md`",
+        ]
+        DISPATCH_BODY_FILE.write_text("\n".join(body_lines) + "\n", encoding="utf-8")
+        DISPATCH_META_FILE.write_text(
+            json.dumps({
+                "title": dispatch_title,
+                "score": top_target.get("actionability_score", 0),
+                "target_id": top_target.get("id"),
+                "generated_utc": now_iso,
+            }, indent=2),
+            encoding="utf-8",
+        )
+    else:
+        for fpath in (DISPATCH_BODY_FILE, DISPATCH_META_FILE):
+            if fpath.exists():
+                fpath.unlink()
+
+    print(f"\n[OK] PATROL COMPLETE: {len(scanned_summaries)} targets evaluated | {len(generated_reports)} new reports written.")
+    print(f"[*] Summary: {PATROL_SUMMARY_FILE}")
+    return {"mine_stats": mine_stats, "scanned": scanned_summaries, "reports": generated_reports}
+
 
 def run_status():
     qm = QueueManager()
     total_val = sum(t.get("reward_pool_usd", 0) for t in qm.priority_queue)
 
-    print("\n" + "="*70)
+    print("\n" + "=" * 70)
     print("[BOUNTY FINDER BOT] SYSTEM STATUS")
-    print("="*70)
+    print("=" * 70)
     print(f"• Total Discovered Programs: {len(qm.discovered)}")
     print(f"• Active Priority Targets:   {len(qm.priority_queue)}")
     print(f"• Total Active Reward Pool:  ${total_val:,} USD")
-    print("\n[REGISTERED PHANTOM WALLETS FOR DIRECT PAYOUTS]:")
+    print("\n[REGISTERED PAYOUT WALLETS]:")
     for net, addr in WALLETS.items():
-        print(f"  [{net.ljust(4)}] : {addr}")
-    print("="*70 + "\n")
+        print(f"  [{net.ljust(4)}] : {addr or '(not set in env)'}")
+    print("=" * 70 + "\n")
+
 
 def main():
     parser = argparse.ArgumentParser(description="Autonomous Bounty Finder Bot")
@@ -244,11 +497,23 @@ def main():
     parser.add_argument("--target", type=int, help="Inspect a specific target by list number (e.g. --target 1)")
     parser.add_argument("--scan", type=int, help="Run invariant vulnerability scanner on a target (e.g. --scan 1)")
     parser.add_argument("--recon", type=int, help="Run passive OSINT recon on a target (e.g. --recon 1)")
+    parser.add_argument("--patrol", action="store_true", help="Run full autonomous patrol: mine, recon, scan, and generate reports")
+    parser.add_argument("--max-scans", type=int, default=3, help="Maximum repositories to clone/scan in --patrol mode")
+    parser.add_argument("--min-score", type=int, default=35, help="Minimum actionability score in --patrol mode")
+    parser.add_argument("--include-kyc", action="store_true", help="Allow scanning KYC-gated targets in --patrol mode")
+    parser.add_argument("--force-rescan", action="store_true", help="Rescan repos even if GitHub pushed_at is unchanged")
     parser.add_argument("--status", action="store_true", help="View system status and registered payout wallets")
 
     args = parser.parse_args()
 
-    if args.mine:
+    if args.patrol:
+        run_patrol(
+            max_scans=args.max_scans,
+            min_score=args.min_score,
+            include_kyc=args.include_kyc,
+            force_rescan=args.force_rescan,
+        )
+    elif args.mine:
         run_mine()
     elif args.list:
         run_list()
@@ -261,8 +526,8 @@ def main():
     elif args.status:
         run_status()
     else:
-        # Default behavior: run mine and list
         run_mine()
+
 
 if __name__ == "__main__":
     main()
