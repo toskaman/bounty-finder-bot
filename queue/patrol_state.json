@@ -1,0 +1,88 @@
+{
+  "scanned_targets": {
+    "cantina_35a5f0a1-2ffd-432c-8f3b-77d169add8c3": {
+      "name": "Morpho",
+      "github_repo": "https://github.com/morpho-org/sdks",
+      "pushed_at": "2026-12-10T18:35:37Z",
+      "last_scanned_utc": "2026-12-13T17:32:29.412535+00:00",
+      "findings_total": 1,
+      "critical_high": 0,
+      "top_finding": {
+        "pattern_id": "SOL-02",
+        "cwe": "CWE-682",
+        "title": "Division Before Multiplication (Precision Loss)",
+        "severity": "MEDIUM",
+        "file": "IOracle.sol",
+        "line": 12,
+        "description": "Division executed before multiplication causes rounding down to zero or significant precision loss.",
+        "remediation": "Perform multiplication before division using full-precision fixed-point math.",
+        "snippet": "ets of collateral token quoted in\n    /// 10**(loan token decimals) assets of loan to",
+        "rel_path": "packages/blue-sdk-viem/contracts/interfaces/IOracle.sol"
+      },
+      "report_path": ""
+    },
+    "cantina_fb1f1c54-0cb9-4201-8791-fb1e78e6e600": {
+      "name": "Pendle Bounty",
+      "github_repo": "https://github.com/pendle-finance/pendle-core-v2-public",
+      "pushed_at": "2026-11-16T11:32:58Z",
+      "last_scanned_utc": "2026-12-13T17:32:29.412535+00:00",
+      "findings_total": 48,
+      "critical_high": 23,
+      "top_finding": {
+        "pattern_id": "SOL-07",
+        "cwe": "CWE-829 / SWC-112",
+        "title": "Delegatecall Proxy / Arbitrary Target Risk",
+        "severity": "HIGH",
+        "file": "ActionBase.sol",
+        "line": 401,
+        "description": "Delegatecall executes target bytecode in caller storage context; unvalidated targets risk storage takeover.",
+        "remediation": "Restrict delegatecall targets via immutable/timelocked allowlist and ERC-1967 slots.",
+        "snippet": "(success, result) = address(this).delegatecall(data);\n\n        if (!success && !allowFa",
+        "rel_path": "contracts/router/base/ActionBase.sol"
+      },
+      "report_path": "reports/pendle_bounty_high_report.md"
+    },
+    "immunefi_wormhole": {
+      "name": "Wormhole Foundation",
+      "github_repo": "https://github.com/wormhole-foundation/wormhole",
+      "pushed_at": "2026-12-08T12:23:26Z",
+      "last_scanned_utc": "2026-12-13T17:32:29.412535+00:00",
+      "findings_total": 14,
+      "critical_high": 6,
+      "top_finding": {
+        "pattern_id": "SOLA-01",
+        "cwe": "CWE-287",
+        "title": "Missing Signer Check / Authority Validation",
+        "severity": "CRITICAL",
+        "file": "consume_vaa.rs",
+        "line": 35,
+        "description": "AccountInfo is used without checking is_signer, allowing unauthorized caller manipulation.",
+        "remediation": "Use Anchor Signer<'info> or explicitly verify account.is_signer.",
+        "snippet": "efund_recipient)]\n    refund_recipient: AccountInfo<'info>,\n}\n\nimpl<'info> ConsumeVaa<'info> {",
+        "rel_path": "svm/wormhole-core-shims/anchor/programs/wormhole-vaa-verification-comparison/src/instructions/consume_vaa.rs"
+      },
+      "report_path": "reports/wormhole_foundation_critical_report.md"
+    }
+  },
+  "last_patrol_utc": "2026-12-13T17:32:29.412535+00:00",
+  "source_statuses": {
+    "Cantina": {
+      "source": "Cantina",
+      "status": "ok",
+      "count": 10,
+      "detail": ""
+    },
+    "Code4rena": {
+      "source": "Code4rena",
+      "status": "no_results",
+      "count": 0,
+      "detail": ""
+    },
+    "Immunefi": {
+      "source": "Immunefi",
+      "status": "ok",
+      "count": 5,
+      "detail": ""
+    }
+  }
+}

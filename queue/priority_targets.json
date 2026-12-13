@@ -1,45 +1,5 @@
 [
   {
-    "id": "cantina_e275368c-547d-4d91-a418-053ad31082a8",
-    "target_uuid": "e275368c-547d-4d91-a418-053ad31082a8",
-    "platform": "Cantina",
-    "name": "Revert Finance (Revert v4lend)",
-    "kind": "Competition / Audit Contest",
-    "reward_pool_usd": 50000,
-    "currency": "USDC",
-    "chain": "Ethereum / EVM",
-    "status": "live",
-    "url": "https://cantina.xyz/competitions/e275368c-547d-4d91-a418-053ad31082a8",
-    "github_repo": "https://github.com/revert-finance/v4lend",
-    "requires_kyc": true,
-    "payout_wallet": {
-      "network": "Ethereum / EVM",
-      "address": ""
-    },
-    "actionability_score": 65,
-    "last_seen": "2026-10-19T13:45:25.136684"
-  },
-  {
-    "id": "cantina_f9df94db-c7b1-434b-bb06-d1360abdd1be",
-    "target_uuid": "f9df94db-c7b1-434b-bb06-d1360abdd1be",
-    "platform": "Cantina",
-    "name": "Uniswap Labs",
-    "kind": "Bug Bounty",
-    "reward_pool_usd": 15500000,
-    "currency": "USDC",
-    "chain": "Ethereum / EVM",
-    "status": "live",
-    "url": "https://cantina.xyz/bounties/f9df94db-c7b1-434b-bb06-d1360abdd1be",
-    "github_repo": "https://github.com/Uniswap/v4-core",
-    "requires_kyc": false,
-    "payout_wallet": {
-      "network": "Ethereum / EVM",
-      "address": ""
-    },
-    "actionability_score": 60,
-    "last_seen": "2026-10-19T13:45:25.136156"
-  },
-  {
     "id": "immunefi_ethena",
     "platform": "Immunefi",
     "name": "Ethena Protocol",
@@ -58,7 +18,49 @@
       "address": ""
     },
     "actionability_score": 60,
-    "last_seen": "2026-10-19T13:45:25.136684"
+    "last_seen": "2026-12-13T17:32:32.232402+00:00"
+  },
+  {
+    "id": "cantina_35a5f0a1-2ffd-432c-8f3b-77d169add8c3",
+    "target_uuid": "35a5f0a1-2ffd-432c-8f3b-77d169add8c3",
+    "platform": "Cantina",
+    "name": "Morpho",
+    "kind": "Bug Bounty",
+    "reward_pool_usd": 2500000,
+    "currency": "USDC",
+    "chain": "Ethereum / EVM",
+    "status": "live",
+    "url": "https://cantina.xyz/bounties/35a5f0a1-2ffd-432c-8f3b-77d169add8c3",
+    "github_repo": "https://github.com/morpho-org/sdks",
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "Ethereum / EVM",
+      "address": ""
+    },
+    "actionability_score": 60,
+    "last_seen": "2026-12-13T17:32:32.232128+00:00",
+    "deadline": ""
+  },
+  {
+    "id": "cantina_fb1f1c54-0cb9-4201-8791-fb1e78e6e600",
+    "target_uuid": "fb1f1c54-0cb9-4201-8791-fb1e78e6e600",
+    "platform": "Cantina",
+    "name": "Pendle Bounty",
+    "kind": "Bug Bounty",
+    "reward_pool_usd": 2000000,
+    "currency": "USDC",
+    "chain": "Ethereum / EVM",
+    "status": "live",
+    "url": "https://cantina.xyz/bounties/fb1f1c54-0cb9-4201-8791-fb1e78e6e600",
+    "github_repo": "https://github.com/pendle-finance/pendle-core-v2-public",
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "Ethereum / EVM",
+      "address": ""
+    },
+    "actionability_score": 60,
+    "last_seen": "2026-12-13T17:32:32.232169+00:00",
+    "deadline": ""
   },
   {
     "id": "immunefi_wormhole",
@@ -79,7 +81,7 @@
       "address": ""
     },
     "actionability_score": 60,
-    "last_seen": "2026-10-19T13:45:25.136684"
+    "last_seen": "2026-12-13T17:32:32.232369+00:00"
   },
   {
     "id": "immunefi_raydium",
@@ -100,7 +102,7 @@
       "address": ""
     },
     "actionability_score": 60,
-    "last_seen": "2026-10-19T13:45:25.136684"
+    "last_seen": "2026-12-13T17:32:32.232301+00:00"
   },
   {
     "id": "immunefi_etherfi",
@@ -121,7 +123,7 @@
       "address": ""
     },
     "actionability_score": 60,
-    "last_seen": "2026-10-19T13:45:25.136684"
+    "last_seen": "2026-12-13T17:32:32.232435+00:00"
   },
   {
     "id": "immunefi_marinade",
@@ -142,47 +144,28 @@
       "address": ""
     },
     "actionability_score": 60,
-    "last_seen": "2026-10-19T13:45:25.136684"
+    "last_seen": "2026-12-13T17:32:32.232335+00:00"
   },
   {
-    "id": "cantina_fb1f1c54-0cb9-4201-8791-fb1e78e6e600",
-    "target_uuid": "fb1f1c54-0cb9-4201-8791-fb1e78e6e600",
+    "id": "cantina_f9df94db-c7b1-434b-bb06-d1360abdd1be",
+    "target_uuid": "f9df94db-c7b1-434b-bb06-d1360abdd1be",
     "platform": "Cantina",
-    "name": "Pendle Bounty",
+    "name": "Uniswap",
     "kind": "Bug Bounty",
-    "reward_pool_usd": 2000000,
+    "reward_pool_usd": 15500000,
     "currency": "USDC",
-    "chain": "Ethereum / EVM",
+    "chain": "Arbitrum",
     "status": "live",
-    "url": "https://cantina.xyz/bounties/fb1f1c54-0cb9-4201-8791-fb1e78e6e600",
-    "github_repo": null,
-    "requires_kyc": false,
+    "url": "https://cantina.xyz/bounties/f9df94db-c7b1-434b-bb06-d1360abdd1be",
+    "github_repo": "https://github.com/Uniswap/v4-core",
+    "requires_kyc": true,
     "payout_wallet": {
       "network": "Ethereum / EVM",
       "address": ""
     },
-    "actionability_score": 35,
-    "last_seen": "2026-10-19T13:45:25.136684"
-  },
-  {
-    "id": "cantina_5ffa2a58-2121-4986-b318-43f8ba9a559e",
-    "target_uuid": "5ffa2a58-2121-4986-b318-43f8ba9a559e",
-    "platform": "Cantina",
-    "name": "Ondo Perps",
-    "kind": "Bug Bounty",
-    "reward_pool_usd": 2000000,
-    "currency": "USDC",
-    "chain": "Ethereum / EVM",
-    "status": "live",
-    "url": "https://cantina.xyz/bounties/5ffa2a58-2121-4986-b318-43f8ba9a559e",
-    "github_repo": null,
-    "requires_kyc": false,
-    "payout_wallet": {
-      "network": "Ethereum / EVM",
-      "address": ""
-    },
-    "actionability_score": 35,
-    "last_seen": "2026-10-19T13:45:25.136684"
+    "actionability_score": 40,
+    "last_seen": "2026-12-13T17:32:32.231951+00:00",
+    "deadline": ""
   },
   {
     "id": "cantina_3709ca85-4050-407e-9b36-51f5d5ea9b00",
@@ -195,6 +178,69 @@
     "chain": "Ethereum / EVM",
     "status": "live",
     "url": "https://cantina.xyz/bounties/3709ca85-4050-407e-9b36-51f5d5ea9b00",
+    "github_repo": "https://github.com/reserve-protocol/trusted-fillers",
+    "requires_kyc": true,
+    "payout_wallet": {
+      "network": "Ethereum / EVM",
+      "address": ""
+    },
+    "actionability_score": 40,
+    "last_seen": "2026-12-13T17:32:32.232030+00:00",
+    "deadline": ""
+  },
+  {
+    "id": "cantina_ff945ca2-2a6e-4b83-b1b6-7a0cd3b94bea",
+    "target_uuid": "ff945ca2-2a6e-4b83-b1b6-7a0cd3b94bea",
+    "platform": "Cantina",
+    "name": "Polymarket",
+    "kind": "Bug Bounty",
+    "reward_pool_usd": 5000000,
+    "currency": "USDC",
+    "chain": "Polygon",
+    "status": "live",
+    "url": "https://cantina.xyz/bounties/ff945ca2-2a6e-4b83-b1b6-7a0cd3b94bea",
+    "github_repo": "https://github.com/Polymarket/contract-security",
+    "requires_kyc": true,
+    "payout_wallet": {
+      "network": "Ethereum / EVM",
+      "address": ""
+    },
+    "actionability_score": 40,
+    "last_seen": "2026-12-13T17:32:32.232072+00:00",
+    "deadline": ""
+  },
+  {
+    "id": "cantina_83b38645-7554-43c3-88d4-cac2910650b7",
+    "target_uuid": "83b38645-7554-43c3-88d4-cac2910650b7",
+    "platform": "Cantina",
+    "name": "dYdX Bug Bounty",
+    "kind": "Bug Bounty",
+    "reward_pool_usd": 1000000,
+    "currency": "USDC",
+    "chain": "Ethereum / EVM",
+    "status": "live",
+    "url": "https://cantina.xyz/bounties/83b38645-7554-43c3-88d4-cac2910650b7",
+    "github_repo": "https://github.com/dydxprotocol/v4-chain",
+    "requires_kyc": true,
+    "payout_wallet": {
+      "network": "Ethereum / EVM",
+      "address": ""
+    },
+    "actionability_score": 40,
+    "last_seen": "2026-12-13T17:32:32.232268+00:00",
+    "deadline": ""
+  },
+  {
+    "id": "cantina_55316f42-3c5e-4746-9bd0-0f18dcbc344b",
+    "target_uuid": "55316f42-3c5e-4746-9bd0-0f18dcbc344b",
+    "platform": "Cantina",
+    "name": "Coinbase",
+    "kind": "Bug Bounty",
+    "reward_pool_usd": 5000000,
+    "currency": "USDC",
+    "chain": "Base",
+    "status": "live",
+    "url": "https://cantina.xyz/bounties/55316f42-3c5e-4746-9bd0-0f18dcbc344b",
     "github_repo": null,
     "requires_kyc": true,
     "payout_wallet": {
@@ -202,16 +248,17 @@
       "address": ""
     },
     "actionability_score": 15,
-    "last_seen": "2026-10-19T13:45:25.136156"
+    "last_seen": "2026-12-13T17:32:32.232094+00:00",
+    "deadline": ""
   },
   {
     "id": "cantina_4d285eee-602e-440a-845e-25e155cec26a",
     "target_uuid": "4d285eee-602e-440a-845e-25e155cec26a",
     "platform": "Cantina",
-    "name": "Euler Finance",
+    "name": "Euler-Bounty",
     "kind": "Bug Bounty",
-    "reward_pool_usd": 7500000,
-    "currency": "USDC",
+    "reward_pool_usd": 1500000,
+    "currency": "USDC + rEUL",
     "chain": "Ethereum / EVM",
     "status": "live",
     "url": "https://cantina.xyz/bounties/4d285eee-602e-440a-845e-25e155cec26a",
@@ -222,59 +269,20 @@
       "address": ""
     },
     "actionability_score": 15,
-    "last_seen": "2026-10-19T13:45:25.136156"
+    "last_seen": "2026-12-13T17:32:32.232214+00:00",
+    "deadline": ""
   },
   {
-    "id": "cantina_ff945ca2-2a6e-4b83-b1b6-7a0cd3b94bea",
-    "target_uuid": "ff945ca2-2a6e-4b83-b1b6-7a0cd3b94bea",
+    "id": "cantina_5ffa2a58-2121-4986-b318-43f8ba9a559e",
+    "target_uuid": "5ffa2a58-2121-4986-b318-43f8ba9a559e",
     "platform": "Cantina",
-    "name": "Polymarket",
+    "name": "Ondo Perps",
     "kind": "Bug Bounty",
-    "reward_pool_usd": 7500000,
-    "currency": "USDC",
-    "chain": "Polygon",
-    "status": "live",
-    "url": "https://cantina.xyz/bounties/ff945ca2-2a6e-4b83-b1b6-7a0cd3b94bea",
-    "github_repo": null,
-    "requires_kyc": true,
-    "payout_wallet": {
-      "network": "Ethereum / EVM",
-      "address": ""
-    },
-    "actionability_score": 15,
-    "last_seen": "2026-10-19T13:45:25.136662"
-  },
-  {
-    "id": "cantina_55316f42-3c5e-4746-9bd0-0f18dcbc344b",
-    "target_uuid": "55316f42-3c5e-4746-9bd0-0f18dcbc344b",
-    "platform": "Cantina",
-    "name": "Coinbase Protocols",
-    "kind": "Bug Bounty",
-    "reward_pool_usd": 5000000,
-    "currency": "USDC",
-    "chain": "Polygon",
-    "status": "live",
-    "url": "https://cantina.xyz/bounties/55316f42-3c5e-4746-9bd0-0f18dcbc344b",
-    "github_repo": null,
-    "requires_kyc": true,
-    "payout_wallet": {
-      "network": "Ethereum / EVM",
-      "address": ""
-    },
-    "actionability_score": 15,
-    "last_seen": "2026-10-19T13:45:25.136662"
-  },
-  {
-    "id": "cantina_35a5f0a1-2ffd-432c-8f3b-77d169add8c3",
-    "target_uuid": "35a5f0a1-2ffd-432c-8f3b-77d169add8c3",
-    "platform": "Cantina",
-    "name": "Morpho Protocol",
-    "kind": "Bug Bounty",
-    "reward_pool_usd": 2500000,
+    "reward_pool_usd": 1500000,
     "currency": "USDC",
     "chain": "Ethereum / EVM",
     "status": "live",
-    "url": "https://cantina.xyz/bounties/35a5f0a1-2ffd-432c-8f3b-77d169add8c3",
+    "url": "https://cantina.xyz/bounties/5ffa2a58-2121-4986-b318-43f8ba9a559e",
     "github_repo": null,
     "requires_kyc": true,
     "payout_wallet": {
@@ -282,46 +290,28 @@
       "address": ""
     },
     "actionability_score": 15,
-    "last_seen": "2026-10-19T13:45:25.136662"
+    "last_seen": "2026-12-13T17:32:32.232188+00:00",
+    "deadline": ""
   },
   {
-    "id": "cantina_82440cba-eaa7-4563-add9-cf97e4c484f7",
-    "target_uuid": "82440cba-eaa7-4563-add9-cf97e4c484f7",
+    "id": "cantina_2acbecd1-3a5e-44fb-a324-a524c156d690",
+    "target_uuid": "2acbecd1-3a5e-44fb-a324-a524c156d690",
     "platform": "Cantina",
-    "name": "api.ondoperps.xyz",
+    "name": "Robinhood",
     "kind": "Bug Bounty",
     "reward_pool_usd": 1000000,
     "currency": "USDC",
-    "chain": "Ethereum / EVM",
+    "chain": "Arbitrum",
     "status": "live",
-    "url": "https://cantina.xyz/bounties/82440cba-eaa7-4563-add9-cf97e4c484f7",
+    "url": "https://cantina.xyz/bounties/2acbecd1-3a5e-44fb-a324-a524c156d690",
     "github_repo": null,
     "requires_kyc": true,
+    "deadline": "",
     "payout_wallet": {
       "network": "Ethereum / EVM",
       "address": ""
     },
     "actionability_score": 15,
-    "last_seen": "2026-10-19T13:45:25.136684"
-  },
-  {
-    "id": "cantina_83b38645-7554-43c3-88d4-cac2910650b7",
-    "target_uuid": "83b38645-7554-43c3-88d4-cac2910650b7",
-    "platform": "Cantina",
-    "name": "dYdX",
-    "kind": "Bug Bounty",
-    "reward_pool_usd": 1000000,
-    "currency": "USDC",
-    "chain": "Ethereum / EVM",
-    "status": "live",
-    "url": "https://cantina.xyz/bounties/83b38645-7554-43c3-88d4-cac2910650b7",
-    "github_repo": null,
-    "requires_kyc": true,
-    "payout_wallet": {
-      "network": "Ethereum / EVM",
-      "address": ""
-    },
-    "actionability_score": 15,
-    "last_seen": "2026-10-19T13:45:25.136684"
+    "last_seen": "2026-12-13T17:32:32.232234+00:00"
   }
 ]
