@@ -17,7 +17,7 @@
       "address": ""
     },
     "actionability_score": 40,
-    "last_seen": "2026-12-13T17:32:32.231951+00:00",
+    "last_seen": "2026-12-13T17:48:24.610346+00:00",
     "deadline": ""
   },
   {
@@ -38,7 +38,7 @@
       "address": ""
     },
     "actionability_score": 40,
-    "last_seen": "2026-12-13T17:32:32.232030+00:00",
+    "last_seen": "2026-12-13T17:48:24.610439+00:00",
     "deadline": ""
   },
   {
@@ -59,7 +59,7 @@
       "address": ""
     },
     "actionability_score": 15,
-    "last_seen": "2026-12-13T17:32:32.232214+00:00",
+    "last_seen": "2026-12-13T17:48:24.610703+00:00",
     "deadline": ""
   },
   {
@@ -80,7 +80,7 @@
       "address": ""
     },
     "actionability_score": 40,
-    "last_seen": "2026-12-13T17:32:32.232072+00:00",
+    "last_seen": "2026-12-13T17:48:24.610510+00:00",
     "deadline": ""
   },
   {
@@ -101,7 +101,7 @@
       "address": ""
     },
     "actionability_score": 15,
-    "last_seen": "2026-12-13T17:32:32.232094+00:00",
+    "last_seen": "2026-12-13T17:48:24.610542+00:00",
     "deadline": ""
   },
   {
@@ -122,7 +122,7 @@
       "address": ""
     },
     "actionability_score": 60,
-    "last_seen": "2026-12-13T17:32:32.232128+00:00",
+    "last_seen": "2026-12-13T17:48:24.610590+00:00",
     "deadline": ""
   },
   {
@@ -143,7 +143,7 @@
       "address": ""
     },
     "actionability_score": 60,
-    "last_seen": "2026-12-13T17:32:32.232169+00:00",
+    "last_seen": "2026-12-13T17:48:24.610638+00:00",
     "deadline": ""
   },
   {
@@ -164,7 +164,7 @@
       "address": ""
     },
     "actionability_score": 15,
-    "last_seen": "2026-12-13T17:32:32.232188+00:00",
+    "last_seen": "2026-12-13T17:48:24.610666+00:00",
     "deadline": ""
   },
   {
@@ -205,7 +205,7 @@
       "address": ""
     },
     "actionability_score": 40,
-    "last_seen": "2026-12-13T17:32:32.232268+00:00",
+    "last_seen": "2026-12-13T17:48:24.610812+00:00",
     "deadline": ""
   },
   {
@@ -247,7 +247,7 @@
       "address": ""
     },
     "actionability_score": 60,
-    "last_seen": "2026-12-13T17:32:32.232301+00:00"
+    "last_seen": "2026-12-13T17:48:24.610862+00:00"
   },
   {
     "id": "immunefi_marinade",
@@ -268,7 +268,7 @@
       "address": ""
     },
     "actionability_score": 60,
-    "last_seen": "2026-12-13T17:32:32.232335+00:00"
+    "last_seen": "2026-12-13T17:48:24.610909+00:00"
   },
   {
     "id": "immunefi_wormhole",
@@ -289,7 +289,7 @@
       "address": ""
     },
     "actionability_score": 60,
-    "last_seen": "2026-12-13T17:32:32.232369+00:00"
+    "last_seen": "2026-12-13T17:48:24.610954+00:00"
   },
   {
     "id": "immunefi_ethena",
@@ -310,7 +310,7 @@
       "address": ""
     },
     "actionability_score": 60,
-    "last_seen": "2026-12-13T17:32:32.232402+00:00"
+    "last_seen": "2026-12-13T17:48:24.610999+00:00"
   },
   {
     "id": "immunefi_etherfi",
@@ -331,7 +331,7 @@
       "address": ""
     },
     "actionability_score": 60,
-    "last_seen": "2026-12-13T17:32:32.232435+00:00"
+    "last_seen": "2026-12-13T17:48:24.611043+00:00"
   },
   {
     "id": "cantina_2acbecd1-3a5e-44fb-a324-a524c156d690",
@@ -352,6 +352,4914 @@
       "address": ""
     },
     "actionability_score": 15,
-    "last_seen": "2026-12-13T17:32:32.232234+00:00"
+    "last_seen": "2026-12-13T17:48:24.610730+00:00"
+  },
+  {
+    "id": "hackerone_toolsforhumanity",
+    "platform": "HackerOne",
+    "name": "Tools for Humanity",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/toolsforhumanity",
+    "github_repo": "https://github.com/worldcoin/orb-core",
+    "wildcard_domains": [
+      "consumer.worldcoin.org",
+      "toolsforhumanity.com",
+      "worldcoin-distributors.com",
+      "worldcoin.dev",
+      "worldcoin.org"
+    ],
+    "in_scope_domains": [
+      "developer.worldcoin.org",
+      "apps.apple.com",
+      "docs.world.org",
+      "play.google.com",
+      "toolsforhumanity.com",
+      "world.org",
+      "worldcoin.org"
+    ],
+    "out_of_scope_domains": [
+      "github.com",
+      "support.world.org",
+      "support.worldcoin.com"
+    ],
+    "response_efficiency": 95,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611087+00:00"
+  },
+  {
+    "id": "hackerone_coinbase",
+    "platform": "HackerOne",
+    "name": "Coinbase",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/coinbase",
+    "github_repo": "https://github.com/coinbase/cb-mpc",
+    "wildcard_domains": [
+      "base.app",
+      "base.org",
+      "cbhq.net",
+      "coinbase-corp.com",
+      "coinbase.com"
+    ],
+    "in_scope_domains": [
+      "54.175.255.192",
+      "com.coinbase.android",
+      "com.vilcsak.bitcoin2",
+      "chrome.google.com",
+      "org.toshi",
+      "org.toshi.distribution"
+    ],
+    "out_of_scope_domains": [
+      "github.com",
+      "status.coinbase.com"
+    ],
+    "response_efficiency": 94,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611127+00:00"
+  },
+  {
+    "id": "hackerone_cloudflare",
+    "platform": "HackerOne",
+    "name": "Cloudflare Public Bug Bounty",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/cloudflare",
+    "github_repo": "https://github.com/cloudflare/vinext",
+    "wildcard_domains": [
+      "cloudflare.com",
+      "cloudflarepartners.com",
+      "teams.cloudflare.com"
+    ],
+    "in_scope_domains": [
+      "api.cloudflare.com",
+      "cloudflareworkers.com",
+      "dash.cloudflare.com",
+      "one.dash.cloudflare.com"
+    ],
+    "out_of_scope_domains": [
+      "plugins.realtime.cloudflare.com",
+      "172.65.0.0",
+      "api.staging.realtime.cloudflare.com",
+      "app.dyte.io",
+      "community.cloudflare.com",
+      "demo.realtime.cloudflare.com",
+      "events.www.cloudflare.com",
+      "examples.realtime.cloudflare.com",
+      "files.plugins.realtime.cloudflare.com",
+      "github.com",
+      "php-rce.cloudflare.app",
+      "playground.ai.cloudflare.com",
+      "vibecoder.cloudflare.dev",
+      "react-examples.realtime.cloudflare.com",
+      "support.cloudflare.com",
+      "support.cloudflarewarp.com",
+      "test.realtime.cloudflare.com",
+      "waf.cumulusfire.net"
+    ],
+    "response_efficiency": 88,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611169+00:00"
+  },
+  {
+    "id": "hackerone_exodus",
+    "platform": "HackerOne",
+    "name": "Exodus",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/exodus",
+    "github_repo": "https://github.com/ExodusOSS/bytes",
+    "wildcard_domains": [
+      "a.exodus.io",
+      "exodus.io"
+    ],
+    "in_scope_domains": [
+      "ctr.a.exodus.io",
+      "exodus-movement.exodus",
+      "fiat-p.a.exodus.io",
+      "fiat-prod-fallback.a.exodus.io",
+      "fiat.a.exodus.io",
+      "www.npmjs.com",
+      "kyc.a.exodus.io",
+      "login.exodus.com",
+      "nexotrack-p.exodus.io",
+      "nexotrack.exodus.io",
+      "pay-admin.exodus.io",
+      "pay.exodus.io",
+      "turing.exodus.io"
+    ],
+    "out_of_scope_domains": [
+      "atp-exodus.com",
+      "grateful.me",
+      "api-p.xoswap.com",
+      "api.passkeys.network",
+      "api.xoswap.com",
+      "dashboard-p.xoswap.com",
+      "dashboard.xoswap.com",
+      "embedded.passkeys.foundation",
+      "exchange-p.exodus.io",
+      "exchange-server-p.exodus.io",
+      "exchange-server.exodus.io",
+      "exodus.atlassian.net",
+      "exodusstore.blob.core.windows.net",
+      "exodus.com",
+      "www.exodus.com",
+      "apps.apple.com",
+      "play.google.com",
+      "my.passkeys.network",
+      "passkeys.foundation",
+      "relay.passkeys.foundation",
+      "safeguard.a.exodus.io",
+      "slack-invite.exodus.com",
+      "support-helpers.a.exodus.io",
+      "support.exodus.com",
+      "wallet.passkeys.foundation"
+    ],
+    "response_efficiency": 100,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611210+00:00"
+  },
+  {
+    "id": "hackerone_okg",
+    "platform": "HackerOne",
+    "name": "OKG",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/okg",
+    "github_repo": "https://github.com/okx/go-wallet-sdk",
+    "wildcard_domains": [
+      "oklink.com",
+      "okx.com"
+    ],
+    "in_scope_domains": [],
+    "out_of_scope_domains": [
+      "okg.com",
+      "github.com",
+      "web3.okx.com",
+      "okx.ai"
+    ],
+    "response_efficiency": 99,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611250+00:00"
+  },
+  {
+    "id": "hackerone_vercel",
+    "platform": "HackerOne",
+    "name": "Vercel",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/vercel",
+    "github_repo": "https://github.com/better-auth/better-auth",
+    "wildcard_domains": [
+      "vercel.com",
+      "vercel.live"
+    ],
+    "in_scope_domains": [
+      "v0.app",
+      "v0.dev",
+      "vercel.com"
+    ],
+    "out_of_scope_domains": [
+      "vercel.app"
+    ],
+    "response_efficiency": 94,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611292+00:00"
+  },
+  {
+    "id": "hackerone_slack",
+    "platform": "HackerOne",
+    "name": "Slack",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/slack",
+    "github_repo": "https://github.com/slackhq/nebula",
+    "wildcard_domains": [
+      "quip.com"
+    ],
+    "in_scope_domains": [
+      "api.slack.com",
+      "app.slack.com",
+      "com.slack",
+      "com.slack.slackmdm",
+      "com.tinyspeck.chatlyio",
+      "edgeapi.slack.com",
+      "apps.apple.com",
+      "salesforce.quip.com",
+      "slack-imgs.com",
+      "slack-redir.net",
+      "slack-status.com",
+      "slack.com",
+      "slackatwork.com",
+      "slackb.com",
+      "spaces.pm"
+    ],
+    "out_of_scope_domains": [
+      "glitchthegame.com",
+      "com.slack.intune",
+      "com.slack.slackintune",
+      "slackhq.com",
+      "status.slack.com"
+    ],
+    "response_efficiency": 99,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611332+00:00"
+  },
+  {
+    "id": "hackerone_arc-bbp",
+    "platform": "HackerOne",
+    "name": "Arc",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/arc-bbp",
+    "github_repo": "https://github.com/circlefin/arc-node",
+    "wildcard_domains": [
+      "arc.io"
+    ],
+    "in_scope_domains": [
+      "rpc.drpc.testnet.arc.network",
+      "rpc.testnet.arc.network"
+    ],
+    "out_of_scope_domains": [
+      "community.arc.io",
+      "explorer.arc.io",
+      "help.arc.io"
+    ],
+    "response_efficiency": 90,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611372+00:00"
+  },
+  {
+    "id": "hackerone_spotify",
+    "platform": "HackerOne",
+    "name": "Spotify",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/spotify",
+    "github_repo": "https://github.com/backstage/backstage",
+    "wildcard_domains": [
+      "atspotify.com",
+      "avecspotify.com",
+      "byspotify.com",
+      "enspotify.com",
+      "forspotify.com",
+      "fromspotify.com",
+      "spotify.com",
+      "spotify.net",
+      "tospotify.com",
+      "withspotify.com"
+    ],
+    "in_scope_domains": [
+      "api-partner.spotify.com",
+      "api.spotify.com",
+      "assets.spotify.com",
+      "backstage.io",
+      "com.anchorfminc.anchor",
+      "com.spotify.client",
+      "com.spotify.kids",
+      "com.spotify.music",
+      "com.spotify.s4a",
+      "com.spotify.tv.android",
+      "fm.anchor.android",
+      "www.whosampled.com"
+    ],
+    "out_of_scope_domains": [
+      "com.soundtrap.studioapp",
+      "everynoise.com",
+      "example.com"
+    ],
+    "response_efficiency": 79,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611411+00:00"
+  },
+  {
+    "id": "hackerone_airbnb",
+    "platform": "HackerOne",
+    "name": "Airbnb",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/airbnb",
+    "github_repo": null,
+    "wildcard_domains": [
+      "airbnb-aws.com",
+      "airbnb.com",
+      "airbnb.org",
+      "airbnbcitizen.com",
+      "airbnbpayments.com",
+      "atairbnb.com",
+      "byairbnb.com",
+      "hoteltonight-test.com",
+      "hoteltonight.com",
+      "luxuryretreats.com"
+    ],
+    "in_scope_domains": [
+      "api.airbnb.com",
+      "assets.airbnb.com",
+      "callbacks.airbnb.com",
+      "com.airbnb.android",
+      "com.airbnb.app",
+      "m.airbnb.com",
+      "next.airbnb.com",
+      "one.airbnb.com",
+      "open.airbnb.com",
+      "support-api.airbnb.com",
+      "www.airbnb.com",
+      "www.hoteltonight.com"
+    ],
+    "out_of_scope_domains": [
+      "admin.demo.urbandoor.com",
+      "com.luxuryretreats.ios",
+      "demo.urbandoor.com",
+      "luckey.app",
+      "luckey.fr",
+      "luckey.in",
+      "luckey.partners",
+      "luckeyhomes.com",
+      "provider.demo.urbandoor.com"
+    ],
+    "response_efficiency": 100,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611440+00:00"
+  },
+  {
+    "id": "hackerone_eternal",
+    "platform": "HackerOne",
+    "name": "Eternal",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/eternal",
+    "github_repo": null,
+    "wildcard_domains": [
+      "district.in",
+      "edition.in",
+      "eternal.com",
+      "hyperpure.com",
+      "insider.in",
+      "runnr.in",
+      "ticketnew.com",
+      "tktnew.com",
+      "zdev.net",
+      "zomans.com"
+    ],
+    "in_scope_domains": [
+      "api.grofers.com",
+      "api2.grofers.com",
+      "bistro-api.blinkit.com",
+      "blinkit.com",
+      "com.application.zomato",
+      "com.application.zomato.district",
+      "com.blinkit.bistro",
+      "com.grofers.customerapp",
+      "mcp-server.zomato.com",
+      "winecellar.zomato.com"
+    ],
+    "out_of_scope_domains": [
+      "ali.zomans.com",
+      "bstro.io",
+      "zomatoportugal.com",
+      "blog.zomato.com",
+      "business-blog.zomato.com",
+      "com.application.zomato.ordering",
+      "community.zomato.com",
+      "dev.hyperpure.com",
+      "devapi.hyperpure.com",
+      "devpod.hyperpure.com",
+      "blinkit.support",
+      "send.zomato.com",
+      "success.zomato.com",
+      "www.zomatobook.com"
+    ],
+    "response_efficiency": 100,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611460+00:00"
+  },
+  {
+    "id": "hackerone_mercadolibre",
+    "platform": "HackerOne",
+    "name": "MercadoLibre",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/mercadolibre",
+    "github_repo": null,
+    "wildcard_domains": [
+      "adminml.com",
+      "mercadolibre.cl",
+      "mercadolibre.com",
+      "mercadolibre.com.ar",
+      "mercadolibre.com.co",
+      "mercadolibre.com.mx",
+      "mercadolibre.com.pe",
+      "mercadolibre.com.uy",
+      "mercadolivre.com.br",
+      "mercadopago.cl"
+    ],
+    "in_scope_domains": [
+      "api.mercadolibre.com",
+      "api.mercadopago.com",
+      "biolibre.ar",
+      "biolibre.cl",
+      "biolibre.co",
+      "biolibre.mx",
+      "biolivre.com.br",
+      "com.3mosquitos.mercadolibre",
+      "com.mercadoenvios.crowdsourcing",
+      "com.mercadoenvios.driver",
+      "com.mercadoenvios.logistics",
+      "com.mercadolibre",
+      "com.mercadopago.mercadopago",
+      "com.mercadopago.wallet",
+      "furycloud.io"
+    ],
+    "out_of_scope_domains": [
+      "gokangu.cl",
+      "gokangu.co",
+      "gokangu.mx",
+      "gokangu.uy",
+      "kangu.com.br",
+      "kangu.tech",
+      "wow-int.mercadolibre.com"
+    ],
+    "response_efficiency": 97,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611481+00:00"
+  },
+  {
+    "id": "hackerone_goldmansachs",
+    "platform": "HackerOne",
+    "name": "Goldman Sachs",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/goldmansachs",
+    "github_repo": null,
+    "wildcard_domains": [
+      "advisorsolutions.gs.com",
+      "ayco.com",
+      "folioclient.com",
+      "foliofn.com",
+      "folioidentity.com",
+      "folioinstitutional.com",
+      "global-liquidity.gs.com",
+      "goldman.com",
+      "goldmanpfm.com",
+      "goldmansachs.com"
+    ],
+    "in_scope_domains": [
+      "apigw.foliofn.com",
+      "com.gs.gsnow.external",
+      "com.gs.mobile.gsnow",
+      "com.gs.pfmg.wellness",
+      "com.gs.pwmdigital.external",
+      "com.gs.pwmdigital.external.android",
+      "com.marcus.android",
+      "com.marcus.android.uk",
+      "com.marcus.ios-uk",
+      "com.marcus.ios-us",
+      "developer.gs.com",
+      "goldmansachsindices.com",
+      "marquee.gs.com",
+      "research.gs.com"
+    ],
+    "out_of_scope_domains": [
+      "communicatie.vennhypotheken.nl",
+      "events.gs.com",
+      "overrules.vennhypotheken.nl",
+      "scripts.vennhypotheken.nl",
+      "vennhypotheken.nl",
+      "18098.nextcapital.com",
+      "billpay.goldman.com",
+      "deb.nextcapital.com",
+      "email.nextcapital.com",
+      "gsg-uk.goldman.com",
+      "gsg.goldman.com",
+      "gspf.goldman.com",
+      "npm-new.nextcapital.com",
+      "npm.nextcapital.com",
+      "qa-billpay.goldman.com",
+      "repo.nextcapital.com",
+      "rubygems.nextcapital.com"
+    ],
+    "response_efficiency": 95,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611502+00:00"
+  },
+  {
+    "id": "hackerone_playtika",
+    "platform": "HackerOne",
+    "name": "Playtika",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/playtika",
+    "github_repo": null,
+    "wildcard_domains": [
+      "bingoblitz.com",
+      "boardkingsgame.com",
+      "caesarsgames.com",
+      "houseoffun.com",
+      "monopoly-poker.com",
+      "playticorp.com",
+      "playtika.com",
+      "playwsop.com",
+      "redecor.com",
+      "serious.li"
+    ],
+    "in_scope_domains": [
+      "air.com.playtika.cvs",
+      "air.com.playtika.slotomania",
+      "bestfiends.com",
+      "com.seriously.bestfiends",
+      "com.seriously.phoenix",
+      "com.bigblueparrot.pokerfriends",
+      "com.jellybtn.boardkings",
+      "com.jellybtn.cashkingmobile",
+      "com.pacificinteractive.houseoffun",
+      "com.playtika.caesarscasino",
+      "com.playtika.wsop.gp",
+      "com.wooga.pearlsperil",
+      "com.youdagames.monopolypoker",
+      "fi.reworks.redecor",
+      "gnocchi-www.buffalo-ggn.net"
+    ],
+    "out_of_scope_domains": [],
+    "response_efficiency": 94,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611523+00:00"
+  },
+  {
+    "id": "hackerone_elastic",
+    "platform": "HackerOne",
+    "name": "Elastic",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/elastic",
+    "github_repo": null,
+    "wildcard_domains": [
+      "ela.st",
+      "elastic.co",
+      "elastic.dev",
+      "elastic.wtf",
+      "elasticacademy.com",
+      "elasticaccelerationzone.co",
+      "elasticapm.co",
+      "elasticbeats.wtf",
+      "elasticcloud.wtf",
+      "elasticgov.com"
+    ],
+    "in_scope_domains": [],
+    "out_of_scope_domains": [
+      "es.io",
+      "jina.ai",
+      "kbndev.co",
+      "keephq.dev",
+      "swiftype.com",
+      "cloud.elastic.co",
+      "community.elastic.co",
+      "discuss.elastic.co",
+      "github.com",
+      "learn.elastic.co",
+      "link.email.elastic.co",
+      "sendgrid.elastic.co",
+      "track.email.elastic.co"
+    ],
+    "response_efficiency": 93,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 75,
+    "last_seen": "2026-12-13T17:48:24.611545+00:00"
+  },
+  {
+    "id": "hackerone_trip_com",
+    "platform": "HackerOne",
+    "name": "Trip.com",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/trip_com",
+    "github_repo": null,
+    "wildcard_domains": [
+      "budgetair.com",
+      "cheaptickets.nl",
+      "flugladen.de",
+      "travix.com",
+      "travix.io",
+      "trip.biz",
+      "trip.com",
+      "triplinkintl.com",
+      "tyo-masters.co.jp",
+      "vayama.com"
+    ],
+    "in_scope_domains": [
+      "com.trip.android",
+      "com.trip.ios"
+    ],
+    "out_of_scope_domains": [
+      "dev.travix.com",
+      "development.travix.com",
+      "playground.travix.com",
+      "stg.travix.com"
+    ],
+    "response_efficiency": 92,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 75,
+    "last_seen": "2026-12-13T17:48:24.611566+00:00"
+  },
+  {
+    "id": "hackerone_khealth",
+    "platform": "HackerOne",
+    "name": "KHealth",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/khealth",
+    "github_repo": null,
+    "wildcard_domains": [
+      "atlantichealthvirtualcare.org",
+      "csconnect.org",
+      "hhc247.org",
+      "hmh247.org",
+      "khealth-test.com",
+      "mgbcareconnect.org",
+      "northwellprimarycarenow.com",
+      "novanthealthvirtualprimarycare.org",
+      "pennmedicine.connect-visit.com",
+      "primarycareondemand.mayoclinic.org"
+    ],
+    "in_scope_domains": [
+      "apps.apple.com",
+      "org.hartfordhealthcare.hhc247",
+      "patientgpt.pennmedicine.k-test.connect-visit.com",
+      "pennmedicine.k-test.connect-visit.com"
+    ],
+    "out_of_scope_domains": [
+      "ai.kanghealth",
+      "app.khealth.com",
+      "salesforce.khealth.com",
+      "www.kpharmacyllc.com"
+    ],
+    "response_efficiency": 91,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611587+00:00"
+  },
+  {
+    "id": "hackerone_paypal",
+    "platform": "HackerOne",
+    "name": "PayPal",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/paypal",
+    "github_repo": null,
+    "wildcard_domains": [
+      "braintree-api.com",
+      "braintree.tools",
+      "braintreegateway.com",
+      "braintreepayments.com",
+      "hyperwallet.com",
+      "paydiant.com",
+      "paylution.com",
+      "paypal.com",
+      "paypalcorp.com",
+      "venmo.com"
+    ],
+    "in_scope_domains": [
+      "api.loanbuilder.com",
+      "api.swiftfinancial.com",
+      "com.paypal.android.p2pmobile",
+      "com.paypal.merchant",
+      "com.paypal.merchant.client",
+      "com.venmo",
+      "com.xoom.android.app",
+      "com.xoom.app",
+      "decision.swiftfinancial.com",
+      "loanbuilder.com",
+      "my.loanbuilder.com",
+      "my.swiftfinancial.com",
+      "partner.swiftfinancial.com",
+      "paypal.me",
+      "paypalobjects.com"
+    ],
+    "out_of_scope_domains": [
+      "atlassian.net",
+      "paypal.cn",
+      "braintree.com",
+      "com.paypal.here",
+      "com.paypal.herehd",
+      "www.gopay.com",
+      "www.paypal-support.com"
+    ],
+    "response_efficiency": 90,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611609+00:00"
+  },
+  {
+    "id": "hackerone_flutteruki",
+    "platform": "HackerOne",
+    "name": "Flutter UK&I",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/flutteruki",
+    "github_repo": null,
+    "wildcard_domains": [
+      "betfair.com",
+      "betfair.es",
+      "betfair.it",
+      "betfair.ro",
+      "betfair.se",
+      "betsharedservices.io",
+      "betviewapi.com",
+      "dibz.co.uk",
+      "msgsvc.io",
+      "operationstechnology.io"
+    ],
+    "in_scope_domains": [
+      "play.google.com",
+      "itv7.itv.com",
+      "metrocompetitions.com",
+      "rafflee.co.uk",
+      "super6.skysports.com"
+    ],
+    "out_of_scope_domains": [
+      "betfair.com.au",
+      "email.skybet.com",
+      "s6.sbgservices.com",
+      "sbagmail.skybettingandgaming.com",
+      "sbg.life",
+      "sbga.me",
+      "sbgcolab.com",
+      "sbgdataintl.com",
+      "sbggraduates.com",
+      "sbgmail.skybettingandgaming.com",
+      "sbgpeople.com",
+      "sbpartner.it",
+      "skybet-it.info",
+      "skybet.de",
+      "skybet.it",
+      "skybetcareers.com",
+      "skybetchiusuraconto.it",
+      "skybetgraduates.com",
+      "skybetpartner.de",
+      "skybettingandgamingresearch.com",
+      "skybusinessemail.com",
+      "technology.skybettingandgaming.com",
+      "us.betfair.com",
+      "affiliatehub.skybet.com",
+      "community.betfair.com"
+    ],
+    "response_efficiency": 89,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611630+00:00"
+  },
+  {
+    "id": "hackerone_superbet",
+    "platform": "HackerOne",
+    "name": "Superbet",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/superbet",
+    "github_repo": null,
+    "wildcard_domains": [
+      "happening.dev",
+      "maxbet.ro",
+      "napoleoncasino.be",
+      "napoleondice.be",
+      "napoleongames.be",
+      "napoleongames.ro",
+      "napoleonsports.be",
+      "super.xyz",
+      "superbet.com",
+      "superbet.gr"
+    ],
+    "in_scope_domains": [
+      "napoleoncasino.be",
+      "napoleondice.be",
+      "napoleongames.be",
+      "napoleonsports.be",
+      "super.xyz",
+      "superbet.pl",
+      "superbet.ro",
+      "superbet.rs",
+      "ro.superbet.games",
+      "ro.superbet.sport",
+      "superbet.bet.br"
+    ],
+    "out_of_scope_domains": [
+      "epic.superbet.ro",
+      "luckydays.ca",
+      "affiliate.napoleongames.be",
+      "affiliates.superbet.com",
+      "affiliates.superbet.rs",
+      "abc.superbet.rs",
+      "surveys.superbet.com",
+      "afiliados.superbet.com",
+      "legacy-web.superbet.ro",
+      "retail.prod.incubator.superbet.ro",
+      "lp.superbet.bet.br",
+      "lp.superbet.com",
+      "lp.superbet.pl",
+      "lp.superbet.ro",
+      "lp.superbet.rs",
+      "test-gw.epic.superbet.ro",
+      "test.epic.superbet.ro"
+    ],
+    "response_efficiency": 88,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611652+00:00"
+  },
+  {
+    "id": "hackerone_crowdstrike",
+    "platform": "HackerOne",
+    "name": "Crowdstrike",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/crowdstrike",
+    "github_repo": null,
+    "wildcard_domains": [
+      "adaptive-shield.com",
+      "bionic.ai",
+      "crowdstrike.com",
+      "flowsecurity.app",
+      "humio.com",
+      "preempt.com",
+      "preemptsecurity.com",
+      "reposify.com",
+      "securecircle.com"
+    ],
+    "in_scope_domains": [
+      "apps.apple.com",
+      "falcon-sandbox.com",
+      "hybrid-analysis.com",
+      "play.google.com",
+      "sgnl.ai",
+      "sgnl.cloud",
+      "sgnl.team",
+      "sgnlapis.cloud",
+      "www.crowdstrike.com",
+      "www.crowdstrike.org"
+    ],
+    "out_of_scope_domains": [
+      "onum-labs.com",
+      "onum.com"
+    ],
+    "response_efficiency": 99,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611673+00:00"
+  },
+  {
+    "id": "hackerone_grab",
+    "platform": "HackerOne",
+    "name": "Grab",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/grab",
+    "github_repo": null,
+    "wildcard_domains": [
+      "grab-sure.com",
+      "grab.co",
+      "grab.com",
+      "grabpay.com",
+      "grabtaxi.com",
+      "myteksi.com",
+      "myteksi.net",
+      "ovo.id",
+      "ovofinansial.com"
+    ],
+    "in_scope_domains": [
+      "api.grabpay.com",
+      "com.grab.merchant",
+      "com.grabpay.merchant",
+      "com.grabtaxi.driver2",
+      "com.grabtaxi.passenger",
+      "com.moveit.app.customer",
+      "gamma.grab.co",
+      "gifts.grab.com",
+      "grab.careers",
+      "hungrygowhere.com",
+      "kartaview.org",
+      "manage.grab.co",
+      "ovo.id",
+      "p.grabtaxi.com",
+      "xtramile.grabpay.com"
+    ],
+    "out_of_scope_domains": [
+      "qms.grab.com"
+    ],
+    "response_efficiency": 88,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611693+00:00"
+  },
+  {
+    "id": "hackerone_stripe",
+    "platform": "HackerOne",
+    "name": "Stripe",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/stripe",
+    "github_repo": null,
+    "wildcard_domains": [
+      "bridge.xyz",
+      "lemonsqueezy.com",
+      "link.co",
+      "metronome.com",
+      "recko.io",
+      "reckoproduction.com",
+      "reckostaging.com",
+      "stripe.com"
+    ],
+    "in_scope_domains": [
+      "api.stripe.com",
+      "api.taxjar.com",
+      "app.taxjar.com",
+      "com.stripe.android.dashboard",
+      "files.stripe.com",
+      "js.stripe.com",
+      "mcp.stripe.com",
+      "stripe.com",
+      "stripe.dev"
+    ],
+    "out_of_scope_domains": [
+      "getbouncer.com"
+    ],
+    "response_efficiency": 80,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611713+00:00"
+  },
+  {
+    "id": "hackerone_netflix",
+    "platform": "HackerOne",
+    "name": "Netflix",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/netflix",
+    "github_repo": null,
+    "wildcard_domains": [
+      "nflxext.com",
+      "nflximg.net",
+      "nflxso.net",
+      "nflxvideo.net",
+      "prod.cloud.netflix.com",
+      "prod.dradis.netflix.com",
+      "prod.ftl.netflix.com"
+    ],
+    "in_scope_domains": [
+      "beacon.netflix.com",
+      "customerevents.netflix.com",
+      "help.netflix.com",
+      "ichnaea.netflix.com",
+      "meechum.netflix.com",
+      "nmtracking.netflix.com",
+      "presentationtracking.netflix.com",
+      "secure.netflix.com",
+      "www.netflix.com"
+    ],
+    "out_of_scope_domains": [
+      "ir.netflix.com",
+      "ir.netflix.net",
+      "netflixinvestor.com"
+    ],
+    "response_efficiency": 91,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611734+00:00"
+  },
+  {
+    "id": "hackerone_reddit",
+    "platform": "HackerOne",
+    "name": "Reddit",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/reddit",
+    "github_repo": null,
+    "wildcard_domains": [
+      "reddit.com",
+      "redditblog.com",
+      "reddithelp.com",
+      "redditinc.com",
+      "redditmedia.com",
+      "snooguts.net",
+      "spiketrap.io"
+    ],
+    "in_scope_domains": [
+      "accounts.reddit.com",
+      "ads.reddit.com",
+      "amp.reddit.com",
+      "api.reddit.com",
+      "business.reddithelp.com",
+      "developers.reddit.com",
+      "gateway.reddit.com",
+      "gql.reddit.com",
+      "m.reddit.com",
+      "matrix.redditspace.com",
+      "meta-api.reddit.com",
+      "mod.reddit.com",
+      "new.reddit.com",
+      "redditforbusiness.com",
+      "sh.reddit.com"
+    ],
+    "out_of_scope_domains": [
+      "memorable.io",
+      "reddit.secure.force.com"
+    ],
+    "response_efficiency": 88,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611771+00:00"
+  },
+  {
+    "id": "hackerone_marriott",
+    "platform": "HackerOne",
+    "name": "Marriott Bug Bounty Program",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/marriott",
+    "github_repo": null,
+    "wildcard_domains": [
+      "apigatewayc.marriott.com",
+      "apigwc.marriott.com",
+      "artifactory.marriott.com",
+      "dcfgateway.marriott.com",
+      "gateway.marriott.com",
+      "mgs.marriott.com"
+    ],
+    "in_scope_domains": [
+      "apcgateway.marriott.com",
+      "app-insiders.marriott.com",
+      "auth-apc.marriott.com",
+      "bilt.marriott.com",
+      "bpa2.marriott.com",
+      "bsp.marriott.com",
+      "channel-portal.homes-and-villas.marriott.com",
+      "ci-propertyconversionportal.marriott.com",
+      "contentportal.marriott.com",
+      "contentportalauth.marriott.com",
+      "cpp.marriott.com",
+      "device.marriott.com",
+      "editionhotels.com",
+      "eidhelp.marriott.com",
+      "esupplier.marriott.com"
+    ],
+    "out_of_scope_domains": [
+      "phunware.com",
+      "ritzcarlton.com",
+      "ritzcarltonyachtcollection.com",
+      "all-inclusive.marriott.com",
+      "apps.ritzcarlton.com",
+      "clmagtest.marriott.com",
+      "element-hotels.marriott.com",
+      "fe.emergingtech-btsales.marriott.com",
+      "gdstest.marriott.com",
+      "gifts.marriott.com",
+      "gis.marriott.com",
+      "globaldesign.marriott.com",
+      "hotel-deals.marriott.com",
+      "hotel-development.marriott.com",
+      "hotelexcellence.marriott.com",
+      "www.shopmarriott.com",
+      "ifast.marriott.com",
+      "jobs.marriott.com",
+      "latinoamerica.marriott.com",
+      "llmgw.codefest2026.marriott.com",
+      "luxurybrands.marriott.com",
+      "marriott.tech",
+      "marriottfranchisetransactions.marriott.com",
+      "marriottlearnourbrands.com",
+      "meetings-excellence.marriott.com"
+    ],
+    "response_efficiency": 96,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611794+00:00"
+  },
+  {
+    "id": "hackerone_moonpay",
+    "platform": "HackerOne",
+    "name": "MoonPay",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/moonpay",
+    "github_repo": null,
+    "wildcard_domains": [
+      "dflow.net",
+      "hypermint.com",
+      "iron.xyz",
+      "moonpay.com",
+      "moonpaycloud.com",
+      "swaps.xyz"
+    ],
+    "in_scope_domains": [
+      "api.moonpay.com",
+      "api.moonx-dev.com",
+      "api.paybox.sh",
+      "app.moonpay.com",
+      "app.paybox.sh",
+      "auth.moonpay.com",
+      "buy.moonpay.com",
+      "apps.apple.com",
+      "play.google.com",
+      "hypermint.com",
+      "iframe.moonx-dev.com",
+      "moonpay.com",
+      "sell.moonpay.com",
+      "web3.moonpay.com"
+    ],
+    "out_of_scope_domains": [
+      "hel.io",
+      "plexlabs.io",
+      "clicks.moonpay.com",
+      "dev.moonpay.com",
+      "docs.hypermint.com",
+      "docs.moonpay.com",
+      "ethpass.xyz",
+      "help.moonpay.com",
+      "github.com",
+      "page.moonpay.com",
+      "payload-marketing.moonpay.com",
+      "qr.moonpay.com",
+      "request-headers-no-proxy.moonpay.com",
+      "request-headers.moonpay.com",
+      "storefront.hypermint.com",
+      "support.moonpay.com"
+    ],
+    "response_efficiency": 93,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611816+00:00"
+  },
+  {
+    "id": "hackerone_tinder",
+    "platform": "HackerOne",
+    "name": "Tinder",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/tinder",
+    "github_repo": null,
+    "wildcard_domains": [
+      "gotinder.com",
+      "tinder.com",
+      "tinderops.net",
+      "tinderwebstaging.com",
+      "tstaging.com",
+      "tstaging.tools"
+    ],
+    "in_scope_domains": [
+      "com.tinder"
+    ],
+    "out_of_scope_domains": [
+      "console.gotinder.com",
+      "go.tinder.com",
+      "gotinder.imgix.net",
+      "www.help.tinder.com"
+    ],
+    "response_efficiency": 81,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 75,
+    "last_seen": "2026-12-13T17:48:24.611837+00:00"
+  },
+  {
+    "id": "hackerone_spacexsi",
+    "platform": "HackerOne",
+    "name": "SpaceXSI",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/spacexsi",
+    "github_repo": null,
+    "wildcard_domains": [
+      "grok.com",
+      "twimg.com",
+      "twitter.com",
+      "vine.co",
+      "x.ai",
+      "x.com"
+    ],
+    "in_scope_domains": [
+      "accounts.x.ai",
+      "ai.x.grokapp",
+      "ai.x.grok",
+      "ai.x.grok.bot",
+      "chat.x.com",
+      "co.anysphere.cursor",
+      "co.anysphere.sand",
+      "com.atebits.tweetie2",
+      "com.twitter.android",
+      "console.x.ai",
+      "console.x.com",
+      "cursor.com",
+      "cursor.sh",
+      "grok.com",
+      "grokipedia.com"
+    ],
+    "out_of_scope_domains": [
+      "authenticator.cursor.sh"
+    ],
+    "response_efficiency": 80,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611858+00:00"
+  },
+  {
+    "id": "hackerone_superhuman",
+    "platform": "HackerOne",
+    "name": "Superhuman (formerly Grammarly)",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/superhuman",
+    "github_repo": null,
+    "wildcard_domains": [
+      "coda.io",
+      "grammarly.com",
+      "grammarly.io",
+      "grammarlyaws.com",
+      "superhuman.com"
+    ],
+    "in_scope_domains": [
+      "coda.grammarly.com",
+      "coda.io",
+      "codacontent.io",
+      "codahosted.io",
+      "com.grammarly.android.keyboard",
+      "com.grammarly.keyboard",
+      "com.superhuman.mail",
+      "docs.superhuman.com",
+      "gateway.superhuman.com",
+      "id.superhuman.com",
+      "io.coda",
+      "io.coda.codaapp",
+      "mail.superhuman.com",
+      "settings.superhuman.com",
+      "superhuman.com"
+    ],
+    "out_of_scope_domains": [
+      "status.coda.io"
+    ],
+    "response_efficiency": 86,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611879+00:00"
+  },
+  {
+    "id": "hackerone_hilton",
+    "platform": "HackerOne",
+    "name": "Hilton",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/hilton",
+    "github_repo": null,
+    "wildcard_domains": [
+      "hilton.com",
+      "hilton.com.cn",
+      "hilton.io",
+      "hiltonbusinessonline.com",
+      "hiltonlocalbiz.com"
+    ],
+    "in_scope_domains": [
+      "121.200.237.36",
+      "167.187.0.0",
+      "192.251.123.0",
+      "192.251.124.0",
+      "192.251.125.0",
+      "192.251.126.0",
+      "203.79.37.2",
+      "62.216.152.46",
+      "82.196.42.196",
+      "com.hilton.android.hhonors",
+      "hilton.com",
+      "hilton.io",
+      "hiltonbusinessonline.com",
+      "hiltonlocalbiz.com",
+      "resmax.hilton.com"
+    ],
+    "out_of_scope_domains": [
+      "hamptonhotels.com.cn",
+      "hiltonhotels.jp",
+      "a1.hilton.com",
+      "api.groupsync.com",
+      "eis.hilton.com",
+      "guestfeedback.hilton.com",
+      "hgv.com",
+      "hhibeachandtennis.com",
+      "hiltonfoundation.org",
+      "hiltongrandvacations.com",
+      "hiltonnet.hilton.com",
+      "jobs.hilton.com",
+      "onqinsider.hilton.com",
+      "pim.hilton.com"
+    ],
+    "response_efficiency": 84,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611899+00:00"
+  },
+  {
+    "id": "hackerone_indrive",
+    "platform": "HackerOne",
+    "name": "inDrive",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/indrive",
+    "github_repo": null,
+    "wildcard_domains": [
+      "indrive.com",
+      "indriver.com",
+      "indriverapp.com",
+      "indriver.io"
+    ],
+    "in_scope_domains": [
+      "ab-api-gw-cf.global.aws.indriverapp.com",
+      "ab-api-gw-scf.global.aws.indriverapp.com",
+      "alternativa.film",
+      "api-gw-scf.sa.apse1.aws.indriverapp.com",
+      "api.ryadom.kz",
+      "arsentomsky.indrive.com",
+      "ath-cf.euce1.indriverapp.com",
+      "ath-gw-cf.euce1.indriverapp.com",
+      "ath-gw-scf.euce1.indriverapp.com",
+      "auroratechaward.com",
+      "av.indrive.com",
+      "baf-gw-cf.africa.afso1.aws.indriverapp.com",
+      "baf-gw-scf.sa.apse1.aws.indriverapp.com",
+      "balance-api-front.eu-east-1.indriverapp.com",
+      "balance-api.eu-east-1.indriverapp.com"
+    ],
+    "out_of_scope_domains": [
+      "coaching.supernovas.indrive.com",
+      "servicos.indrive.com",
+      "sinet.startup.indriver",
+      "www.supernovas.indrive.com"
+    ],
+    "response_efficiency": 100,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611920+00:00"
+  },
+  {
+    "id": "hackerone_8x8-bounty",
+    "platform": "HackerOne",
+    "name": "8x8",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/8x8-bounty",
+    "github_repo": null,
+    "wildcard_domains": [
+      "8x8cloud.net",
+      "chalet.8x8.com",
+      "p8t.us",
+      "packet8.net"
+    ],
+    "in_scope_domains": [
+      "admin.8x8.com",
+      "apps.8x8.com",
+      "chalet.8x8.com",
+      "webrtc.8x8.com",
+      "pay.8x8.com",
+      "platform.8x8.com",
+      "platform.8x8pilot.com",
+      "sso.8x8.com",
+      "sso.8x8pilot.com",
+      "uc.8x8pilot.com",
+      "user-profile-staging.8x8.com",
+      "user-profile.8x8.com",
+      "work-staging.8x8.com",
+      "work.8x8.com"
+    ],
+    "out_of_scope_domains": [
+      "bell.ca",
+      "msteams.8x8.com",
+      "8x8.wavecell.com",
+      "accountmanager.8x8.com",
+      "com.atlassian.jitsimeet.ios",
+      "com.spot8x8.spot",
+      "express.8x8.com",
+      "feedback.wavecell.com",
+      "get8x8.com",
+      "callstats.io",
+      "contactnow.8x8.com",
+      "jitsi.org",
+      "sameroom.io",
+      "investors.8x8.com",
+      "mobileidentity.8x8.com",
+      "org.jitsi.meet",
+      "supersite.8x8.com",
+      "support.8x8.com",
+      "vm.8x8.com",
+      "www.8x8.com",
+      "www.wavecell.com"
+    ],
+    "response_efficiency": 100,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611940+00:00"
+  },
+  {
+    "id": "hackerone_vimeo",
+    "platform": "HackerOne",
+    "name": "Vimeo",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/vimeo",
+    "github_repo": null,
+    "wildcard_domains": [
+      "cloud.vimeo.com",
+      "magisto.com",
+      "vhx.tv",
+      "vimeo.com"
+    ],
+    "in_scope_domains": [
+      "api.vhx.tv",
+      "api.vimeo.com",
+      "applause1.magisto.com",
+      "channelstore.roku.com",
+      "checkout.vimeo.com",
+      "com.magisto",
+      "com.vimeo.android.videoapp",
+      "com.vimeocreate.videoeditor.moviemaker",
+      "embed.vhx.tv",
+      "vimeo.com",
+      "player.vimeo.com",
+      "staging.magisto.com",
+      "vhx.tv",
+      "vimeo.magisto.com",
+      "vimeopro.com"
+    ],
+    "out_of_scope_domains": [
+      "cdn.magisto.com",
+      "dev.magisto.com",
+      "email.vimeo.com",
+      "livestream.com",
+      "new.livestream.com",
+      "test.magisto.com",
+      "wibbitz.com",
+      "wirewax.app",
+      "wirewax.com",
+      "applause2.magisto.com",
+      "billing-account.vimeo.com",
+      "com.livestream.livestream",
+      "delta.magisto.com",
+      "donations.livestream.com",
+      "epsilon.magisto.com",
+      "eta.magisto.com",
+      "gamma.magisto.com",
+      "help.livestream.com",
+      "www.magisto.com",
+      "int001.vimeo.magisto.com",
+      "int002.vimeo.magisto.com",
+      "int003.vimeo.magisto.com",
+      "int004.vimeo.magisto.com",
+      "int005vimeo.magisto.com",
+      "livestreamapis.com"
+    ],
+    "response_efficiency": 98,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611960+00:00"
+  },
+  {
+    "id": "hackerone_fanduel",
+    "platform": "HackerOne",
+    "name": "FanDuel",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/fanduel",
+    "github_repo": null,
+    "wildcard_domains": [
+      "fanduel.com",
+      "mgmt.fndlsb.net",
+      "prd.fndlsb.net",
+      "tvg.com"
+    ],
+    "in_scope_domains": [
+      "4njbets.com",
+      "4njbets.us.betfair.com",
+      "com.fanduel.android.self",
+      "com.fanduel.casino",
+      "com.fanduel.racing",
+      "com.fanduel.sportsbook",
+      "login-4ngbets.us.betfair.com",
+      "login-4njbets.us.betfair.com",
+      "www.4njbets.com"
+    ],
+    "out_of_scope_domains": [
+      "fndl.dev",
+      "affiliates.fanduel.com",
+      "equibase-store.fanduel.com"
+    ],
+    "response_efficiency": 94,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.611981+00:00"
+  },
+  {
+    "id": "hackerone_creditkarma",
+    "platform": "HackerOne",
+    "name": "Credit Karma",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/creditkarma",
+    "github_repo": null,
+    "wildcard_domains": [
+      "creditkarma.co.uk",
+      "creditkarma.ca",
+      "creditkarma.com"
+    ],
+    "in_scope_domains": [
+      "accounts.creditkarma.com",
+      "api.creditkarma.com",
+      "blog.creditkarma.com",
+      "com.creditkarma.mobile",
+      "com.creditkarma.mobile.international",
+      "support.creditkarma.ca",
+      "www.creditkarma.ca"
+    ],
+    "out_of_scope_domains": [
+      "appsflyer.com",
+      "crashlytics.com",
+      "help.creditkarma.com",
+      "www.creditkarma.com",
+      "socialverification.creditkarma.com",
+      "socialverification.stage.creditkarma.com",
+      "taplytics.com",
+      "tax.creditkarma.com",
+      "taxsupport.creditkarma.com"
+    ],
+    "response_efficiency": 100,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.612001+00:00"
+  },
+  {
+    "id": "hackerone_scopely",
+    "platform": "HackerOne",
+    "name": "Scopely",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/scopely",
+    "github_repo": null,
+    "wildcard_domains": [
+      "scopely.com",
+      "scopely.io",
+      "withbuddies.com"
+    ],
+    "in_scope_domains": [
+      "com.foxnextgames.m3",
+      "com.scopely.monopolygo",
+      "com.scopely.startrek"
+    ],
+    "out_of_scope_domains": [
+      "bamboo.scopely.io",
+      "confluence.scopely.io",
+      "jira.scopely.io",
+      "scopely.okta.com"
+    ],
+    "response_efficiency": 100,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.612022+00:00"
+  },
+  {
+    "id": "hackerone_floqast",
+    "platform": "HackerOne",
+    "name": "FloQast",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/floqast",
+    "github_repo": null,
+    "wildcard_domains": [
+      "eu.floqast.app",
+      "floqast.app",
+      "floqast.engineering"
+    ],
+    "in_scope_domains": [
+      "api-eu.floqast.app"
+    ],
+    "out_of_scope_domains": [
+      "floqast.com",
+      "floqast.studio"
+    ],
+    "response_efficiency": 100,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 75,
+    "last_seen": "2026-12-13T17:48:24.612042+00:00"
+  },
+  {
+    "id": "hackerone_bookingcom",
+    "platform": "HackerOne",
+    "name": "Booking.com",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/bookingcom",
+    "github_repo": null,
+    "wildcard_domains": [
+      "booking.com",
+      "fareharbor.engineering",
+      "rentalcars.com"
+    ],
+    "in_scope_domains": [
+      "accommodations.booking.com",
+      "account.booking.com",
+      "admin.booking.com",
+      "autocomplete.booking.com",
+      "booking.com",
+      "careers.booking.com",
+      "cars.booking.com",
+      "chat.booking.com",
+      "compass.fareharbor.com",
+      "demo.fareharbor.com",
+      "distribution-xml.booking.com",
+      "experiences.booking.com",
+      "fareharborsites.com",
+      "fhdn.fareharbor.com",
+      "flights.booking.com"
+    ],
+    "out_of_scope_domains": [
+      "1996.merchandise.booking.com",
+      "ams.merchandise.booking.com",
+      "awscpasslab.booking.com",
+      "business.booking.com",
+      "cpass.booking.com",
+      "cruises.booking.com",
+      "desk-demo-api.fareharbor.engineering",
+      "desk-demo.fareharbor.engineering",
+      "fareharbor.com",
+      "secure.booking.com",
+      "ugcupload.booking.com",
+      "www.booking.com",
+      "jobs.booking.com",
+      "medialibrary.booking.com",
+      "merchandise.booking.com",
+      "partnerfeedback.booking.com",
+      "procurement.booking.com",
+      "recruitmentsurveys.booking.com",
+      "spadmin.booking.com",
+      "surveys.booking.com",
+      "welcomekit.booking.com",
+      "workforce-dev.voicedqs.booking.com",
+      "workforce.booking.com",
+      "www.sustainability.booking.com"
+    ],
+    "response_efficiency": 99,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.612063+00:00"
+  },
+  {
+    "id": "hackerone_security",
+    "platform": "HackerOne",
+    "name": "HackerOne",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://hackerone.com/security",
+    "github_repo": null,
+    "wildcard_domains": [
+      "vpn.hackerone.net",
+      "hackerone-ext-content.com",
+      "hackerone-user-content.com"
+    ],
+    "in_scope_domains": [
+      "a5s.hackerone-ext-content.com",
+      "api.hackerone.com",
+      "app.pullrequest.com",
+      "b5s.hackerone-ext-content.com",
+      "cover-photos-us-east-2.hackerone-user-content.com",
+      "cover-photos.hackerone-user-content.com",
+      "ctf.hacker101.com",
+      "errors.hackerone.net",
+      "hackathon-photos-us-east-2.hackerone-user-content.com",
+      "hackathon-photos.hackerone-user-content.com",
+      "hackerone-ext-content.com",
+      "hackerone-us-west-2-production-attachments.s3.us-west-2.amazonaws.com",
+      "hackerone-user-content.com",
+      "hackerone.com",
+      "hackerone.live"
+    ],
+    "out_of_scope_domains": [
+      "go.hacker.one",
+      "h1.community",
+      "hackerone-swag.com",
+      "info.hacker.one",
+      "ma.hacker.one",
+      "support.hackerone.com",
+      "www.h1.community",
+      "www.hackeronestatus.com"
+    ],
+    "response_efficiency": 99,
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.612083+00:00"
+  },
+  {
+    "id": "bugcrowd_t-mobile",
+    "platform": "Bugcrowd",
+    "name": "T-Mobile",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 133700,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/t-mobile",
+    "github_repo": null,
+    "wildcard_domains": [
+      "uscc.net",
+      "uscc.com",
+      "uscellular.com",
+      "assurancewireless.com"
+    ],
+    "in_scope_domains": [
+      "t-mobile.com",
+      "account.t-mobile.com",
+      "api.t-mobile.com",
+      "metrobyt-mobile.com",
+      "sprint.com",
+      "tfb.t-mobile.com",
+      "devedge.t-mobile.com",
+      "tess.service-now.com",
+      "digits.t-mobile.com",
+      "account.business.t-mobile.com",
+      "api.vistarmedia.com",
+      "packages.cortexpowered.com",
+      "api.vistarmedia.eu",
+      "production-dynam-creative.vistarmedia.com",
+      "storybook.vistarmedia.com"
+    ],
+    "out_of_scope_domains": [
+      "10.72.218.66",
+      "10.62.252.214",
+      "sprint.net",
+      "mobile.uscc.net",
+      "mobile.uscc.com",
+      "moengage.com",
+      "appointments.uscellular.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.612105+00:00"
+  },
+  {
+    "id": "bugcrowd_tesla",
+    "platform": "Bugcrowd",
+    "name": "Tesla",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 100000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/tesla",
+    "github_repo": null,
+    "wildcard_domains": [
+      "tesla.cn",
+      "tesla.services",
+      "tesla.com",
+      "teslamotors.com",
+      "solarcity.com",
+      "teslainsuranceservices.com"
+    ],
+    "in_scope_domains": [
+      "apps.apple.com",
+      "play.google.com"
+    ],
+    "out_of_scope_domains": [
+      "employeefeedback.tesla.com",
+      "engage.tesla.com",
+      "feedback.tesla.com",
+      "feedback.teslamotors.com",
+      "ir.tesla.com",
+      "ir.teslamotors.com",
+      "mkto.teslamotors.com",
+      "shop.eu.teslamotors.com",
+      "service.tesla.com",
+      "service.tesla.cn"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 75,
+    "last_seen": "2026-12-13T17:48:24.612127+00:00"
+  },
+  {
+    "id": "bugcrowd_auth0-okta",
+    "platform": "Bugcrowd",
+    "name": "Auth0 by Okta",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 50000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/auth0-okta",
+    "github_repo": "https://github.com/auth0/auth0.js",
+    "wildcard_domains": [
+      "cic-bug-bounty.auth0app.com"
+    ],
+    "in_scope_domains": [
+      "config.cic-bug-bounty.auth0app.com",
+      "manage.cic-bug-bounty.auth0app.com",
+      "play.google.com",
+      "apps.apple.com",
+      "marketplace.auth0.com",
+      "dashboard.fga.dev",
+      "api.us1.fga.dev",
+      "customers.us1.fga.dev",
+      "play.fga.dev",
+      "webtask.run",
+      "auth0.com",
+      "samltool.io",
+      "webauthn.me",
+      "openidconnect.net",
+      "jwt.io"
+    ],
+    "out_of_scope_domains": [
+      "auth0.auth0.com",
+      "manage.auth0.com",
+      "accounts.auth0.com",
+      "phenix.rocks",
+      "sharelock.io",
+      "goextend.io",
+      "support.auth0.com",
+      "community.auth0.com",
+      "github.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.612166+00:00"
+  },
+  {
+    "id": "bugcrowd_nord-security-mbb",
+    "platform": "Bugcrowd",
+    "name": "Nord Security Managed Bug Bounty Engagement",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 50000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/nord-security-mbb",
+    "github_repo": null,
+    "wildcard_domains": [
+      "nordvpn.com",
+      "nordpass.com",
+      "nordlocker.com",
+      "nordaccount.com",
+      "nordcheckout.com"
+    ],
+    "in_scope_domains": [
+      "nordvpn.com",
+      "nordpass.com",
+      "nordlocker.com",
+      "cloud.nordlocker.com",
+      "nordlayer.com",
+      "chromewebstore.google.com",
+      "downloads.nordlayer.com",
+      "microsoftedge.microsoft.com",
+      "cp.nordlayer.com",
+      "api.nordlayer.com"
+    ],
+    "out_of_scope_domains": [
+      "sailysupport.zendesk.com",
+      "support.nordlocker.com",
+      "support.nordpass.com",
+      "trust.nordpass.com",
+      "support.nordaccount.com",
+      "mltracksgrd.nordvpn.com",
+      "mltrack.nordvpn.com",
+      "bounces.nordvpn.com",
+      "c.nordvpn.com",
+      "595468.nordvpn.com",
+      "prevention.nordvpn.com",
+      "zendesk.nordvpn.com",
+      "go.nordvpn.com",
+      "affiliates.nordvpn.com",
+      "content.nordvpn.com",
+      "status.nordvpn.com",
+      "support.nordvpn.com",
+      "meshnet.nordvpn.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.612190+00:00"
+  },
+  {
+    "id": "bugcrowd_openai",
+    "platform": "Bugcrowd",
+    "name": "OpenAI",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 30000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/openai",
+    "github_repo": null,
+    "wildcard_domains": [
+      "openai.org",
+      "openai.com"
+    ],
+    "in_scope_domains": [
+      "chatgpt.com",
+      "chat.openai.com",
+      "api.openai.com",
+      "platform.openai.com",
+      "openai.com"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.612211+00:00"
+  },
+  {
+    "id": "bugcrowd_chime",
+    "platform": "Bugcrowd",
+    "name": "Chime Managed Bug Bounty Engagement",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 20000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/chime",
+    "github_repo": null,
+    "wildcard_domains": [
+      "chimepayments.com",
+      "chime.com",
+      "1debit.com",
+      "chimecard.com",
+      "chmfin.com",
+      "chimebank.com",
+      "saltlabs.com"
+    ],
+    "in_scope_domains": [
+      "www.chime.com",
+      "app.chime.com",
+      "play.google.com",
+      "apps.apple.com",
+      "drive.google.com",
+      "member-qa.chime.com",
+      "app-qa.chime.com",
+      "app.saltlabs.com",
+      "app.staging.saltlabs.com"
+    ],
+    "out_of_scope_domains": [
+      "chime.financial",
+      "chimescholars.org"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.612232+00:00"
+  },
+  {
+    "id": "bugcrowd_bitdefender",
+    "platform": "Bugcrowd",
+    "name": "Bitdefender",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 15000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/bitdefender",
+    "github_repo": null,
+    "wildcard_domains": [
+      "bitdefender.net",
+      "bitdefender.com"
+    ],
+    "in_scope_domains": [
+      "www.bitdefender.com"
+    ],
+    "out_of_scope_domains": [
+      "businessinsights.bitdefender.com",
+      "businessemail.bitdefender.com",
+      "businessresources.bitdefender.com",
+      "oemhub.bitdefender.com",
+      "oemresources.bitdefender.com",
+      "community.bitdefender.com",
+      "resellerportal.bitdefender.com",
+      "brand.bitdefender.com",
+      "stats.bitdefender.com",
+      "sstats.bitdefender.com",
+      "lsems.gravityzone.bitdefender.com",
+      "ssems.gravityzone.bitdefender.com",
+      "crp.bitdefender.com",
+      "telcosuccess.bitdefender.com",
+      "demo.bitdefender.com",
+      "translate.bitdefender.com",
+      "explore.bitdefender.com",
+      "explore-lb.bitdefender.com",
+      "partner-marketing.bitdefender.com",
+      "seems.gravityzone.bitdefender.com",
+      "workflow.bitdefender.com",
+      "workflow-test.bitdefender.com",
+      "workflow-dev.bitdefender.com",
+      "trust.bitdefender.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 75,
+    "last_seen": "2026-12-13T17:48:24.612252+00:00"
+  },
+  {
+    "id": "bugcrowd_canva",
+    "platform": "Bugcrowd",
+    "name": "Canva",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 15000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/canva",
+    "github_repo": null,
+    "wildcard_domains": [
+      "canva.com",
+      "canva-apps.com",
+      "canva.tech",
+      "canva.cn",
+      "canva-apps.cn"
+    ],
+    "in_scope_domains": [
+      "www.canva.com",
+      "api.canva.com"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 75,
+    "last_seen": "2026-12-13T17:48:24.612273+00:00"
+  },
+  {
+    "id": "bugcrowd_etoro-mbb-og",
+    "platform": "Bugcrowd",
+    "name": "eToro Managed Bug Bounty Engagement",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 15000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/etoro-mbb-og",
+    "github_repo": null,
+    "wildcard_domains": [
+      "etoro.com"
+    ],
+    "in_scope_domains": [
+      "com.etoro.wallet",
+      "com.etoro.openbook"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 75,
+    "last_seen": "2026-12-13T17:48:24.612295+00:00"
+  },
+  {
+    "id": "bugcrowd_atlassian",
+    "platform": "Bugcrowd",
+    "name": "Atlassian",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 12000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/atlassian",
+    "github_repo": null,
+    "wildcard_domains": [
+      "atlastunnel.com"
+    ],
+    "in_scope_domains": [
+      "admin.atlassian.com",
+      "id.atlassian.com",
+      "start.atlassian.com",
+      "bitbucket.org",
+      "www.atlassian.com",
+      "play.google.com",
+      "apps.apple.com",
+      "mcp.atlassian.com",
+      "marketplace.atlassian.com",
+      "www.loom.com",
+      "chromewebstore.google.com",
+      "confluence.atlassian.com",
+      "www.sourcetreeapp.com",
+      "www.npmjs.com"
+    ],
+    "out_of_scope_domains": [
+      "bugcrowd.com",
+      "shop.atlassian.com",
+      "bytebucket.org",
+      "bitbucket.io",
+      "blog.bitbucket.org",
+      "support.atlassian.com",
+      "support.loom.com",
+      "info.loom.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.612316+00:00"
+  },
+  {
+    "id": "bugcrowd_trello",
+    "platform": "Bugcrowd",
+    "name": "Trello",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 12000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/trello",
+    "github_repo": null,
+    "wildcard_domains": [
+      "trello.services"
+    ],
+    "in_scope_domains": [
+      "trello.com",
+      "api.trello.com",
+      "butlerfortrello.com"
+    ],
+    "out_of_scope_domains": [
+      "bugcrowd.com",
+      "e.trello.com",
+      "help.trello.com",
+      "trello-attachments.s3.amazonaws.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.612336+00:00"
+  },
+  {
+    "id": "bugcrowd_bugcrowd",
+    "platform": "Bugcrowd",
+    "name": "Bugcrowd",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/bugcrowd",
+    "github_repo": null,
+    "wildcard_domains": [
+      "gov.bugcrowd.net",
+      "bugcrowd.com"
+    ],
+    "in_scope_domains": [
+      "docs.bugcrowd.com",
+      "bugcrowd.com",
+      "tracker.bugcrowd.com",
+      "api.bugcrowd.com",
+      "gov.bugcrowd.net",
+      "identity.bugcrowd.com"
+    ],
+    "out_of_scope_domains": [
+      "www.bugcrowd.com",
+      "blog.bugcrowd.com",
+      "researcherdocs.bugcrowd.com",
+      "pages.bugcrowd.com",
+      "forum.bugcrowd.com",
+      "email.bugcrowd.com",
+      "email.forum.bugcrowd.com",
+      "go.bugcrowd.com",
+      "events.bugcrowd.com",
+      "assetinventory.bugcrowd.com",
+      "community.bugcrowd.com",
+      "trust.bugcrowd.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.612357+00:00"
+  },
+  {
+    "id": "bugcrowd_cisconetworking",
+    "platform": "Bugcrowd",
+    "name": "Cisco Networking",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/cisconetworking",
+    "github_repo": null,
+    "wildcard_domains": [
+      "meraki.com",
+      "ikarem.io",
+      "network-auth.com"
+    ],
+    "in_scope_domains": [],
+    "out_of_scope_domains": [
+      "merakipartners.com",
+      "developers.meraki.com",
+      "smhelp.meraki.com",
+      "community.meraki.com",
+      "community-staging.meraki.com",
+      "cisco.com",
+      "meraki.cisco.com",
+      "documentation.meraki.com",
+      "workflows.meraki.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 75,
+    "last_seen": "2026-12-13T17:48:24.612379+00:00"
+  },
+  {
+    "id": "bugcrowd_etsy",
+    "platform": "Bugcrowd",
+    "name": "Etsy",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/etsy",
+    "github_repo": null,
+    "wildcard_domains": [
+      "etsy.com"
+    ],
+    "in_scope_domains": [
+      "www.etsy.com",
+      "etsypayments.com",
+      "blog.etsy.com",
+      "careers.etsy.com",
+      "help.etsy.com",
+      "community.etsy.com"
+    ],
+    "out_of_scope_domains": [
+      "icht.etsysecure.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.612399+00:00"
+  },
+  {
+    "id": "bugcrowd_indeed",
+    "platform": "Bugcrowd",
+    "name": "Indeed",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/indeed",
+    "github_repo": null,
+    "wildcard_domains": [
+      "indeedflex.com",
+      "indeed.tech",
+      "indeed.net"
+    ],
+    "in_scope_domains": [
+      "indeed.com",
+      "apis.indeed.com",
+      "play.google.com",
+      "apps.apple.com",
+      "resume.com",
+      "wowjobs.ca",
+      "chromewebstore.google.com"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.612420+00:00"
+  },
+  {
+    "id": "bugcrowd_seek",
+    "platform": "Bugcrowd",
+    "name": "SEEK",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/seek",
+    "github_repo": null,
+    "wildcard_domains": [
+      "seek.com",
+      "employer.seek.com",
+      "seekpass.co",
+      "jobsdb.com",
+      "jobstreet.com",
+      "myseek.xyz",
+      "outfra.xyz",
+      "skinfra.xyz",
+      "jobapi.net",
+      "sol-data.com"
+    ],
+    "in_scope_domains": [
+      "seekcdn.com",
+      "graphql.seek.com",
+      "auth.seek.com",
+      "apps.apple.com",
+      "play.google.com"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 100,
+    "last_seen": "2026-12-13T17:48:24.612441+00:00"
+  },
+  {
+    "id": "bugcrowd_lululemon",
+    "platform": "Bugcrowd",
+    "name": "lululemon",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 8000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/lululemon",
+    "github_repo": null,
+    "wildcard_domains": [
+      "lululemon.com"
+    ],
+    "in_scope_domains": [
+      "shop.lululemon.com",
+      "apps.apple.com",
+      "www.lululemon.com.au",
+      "www.lululemon.de",
+      "www.lululemon.es",
+      "www.eu.lululemon.com",
+      "www.lululemon.fr",
+      "www.lululemon.com.hk",
+      "www.lululemon.co.jp",
+      "www.lululemon.co.kr",
+      "www.lululemon.co.nz",
+      "www.lululemon.co.uk"
+    ],
+    "out_of_scope_domains": [
+      "lululemon.cn",
+      "fr.shop.lululemon.com",
+      "www.lululemon.me",
+      "careers.lululemon.com",
+      "info.lululemon.com",
+      "pnimage.lululemon.com",
+      "www.mirror.co"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.612462+00:00"
+  },
+  {
+    "id": "bugcrowd_skyscanner",
+    "platform": "Bugcrowd",
+    "name": "Skyscanner",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 8000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/skyscanner",
+    "github_repo": null,
+    "wildcard_domains": [
+      "skyscanner.net"
+    ],
+    "in_scope_domains": [
+      "gateway.skyscanner.net",
+      "skyscanner.net",
+      "partnerportal.skyscanner.net"
+    ],
+    "out_of_scope_domains": [
+      "help.skyscanner.net",
+      "carhirehelp.skyscanner.net",
+      "hotelshelp.skyscanner.net",
+      "support.business.skyscanner.net",
+      "www.partners.skyscanner.net",
+      "creators.skyscanner.net",
+      "preferences.skyscanner.net"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.612495+00:00"
+  },
+  {
+    "id": "bugcrowd_vinted-uab-mbb",
+    "platform": "Bugcrowd",
+    "name": "Vinted Bug Bounty",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 8000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/vinted-uab-mbb",
+    "github_repo": null,
+    "wildcard_domains": [
+      "integrations.vintedgo.com"
+    ],
+    "in_scope_domains": [
+      "www.vinted.com",
+      "www.vinted.net",
+      "www.vintedgo.com",
+      "apps.apple.com",
+      "play.google.com",
+      "sandbox.vintedgo.com",
+      "test-escalations.vintedgo.com",
+      "badger.it.vinted.com",
+      "careers.vinted.com",
+      "company.vinted.com",
+      "news.vinted.com",
+      "ems.it.vinted.com",
+      "qnrs.vintedgo.com",
+      "aim-marketplace.vinted.com",
+      "gemstash-integrations.vintedgo.com"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.612540+00:00"
+  },
+  {
+    "id": "bugcrowd_fivetran-mbb-og",
+    "platform": "Bugcrowd",
+    "name": "Fivetran",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 7500,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/fivetran-mbb-og",
+    "github_repo": null,
+    "wildcard_domains": [
+      "getdbt.com",
+      "dbt.com",
+      "dbtlabs.com"
+    ],
+    "in_scope_domains": [
+      "fivetran.com"
+    ],
+    "out_of_scope_domains": [
+      "db.fivetran.com",
+      "testing-datalake.fivetran.com",
+      "shop.fivetran.com",
+      "status.fivetran.com",
+      "support.fivetran.com",
+      "community-stage.fivetran.com",
+      "trust.fivetran.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 60,
+    "last_seen": "2026-12-13T17:48:24.612578+00:00"
+  },
+  {
+    "id": "bugcrowd_linktree-mbb-og",
+    "platform": "Bugcrowd",
+    "name": "Linktree",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 7500,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/linktree-mbb-og",
+    "github_repo": null,
+    "wildcard_domains": [
+      "linktree-extensions.com",
+      "plannthat.com"
+    ],
+    "in_scope_domains": [
+      "linktr.ee",
+      "linktree.com",
+      "tr.ee",
+      "linktree.app.link",
+      "apps.apple.com",
+      "play.google.com",
+      "odesli.co",
+      "odesli.com",
+      "song.link",
+      "songlink.io",
+      "album.link",
+      "artist.link",
+      "pods.link",
+      "playlist.link",
+      "mylink.page"
+    ],
+    "out_of_scope_domains": [
+      "filestack.com",
+      "freshdesk.com",
+      "blstr.xyz",
+      "blstr.co",
+      "community.linktr.ee"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.612613+00:00"
+  },
+  {
+    "id": "bugcrowd_monash-mbb",
+    "platform": "Bugcrowd",
+    "name": "Monash University Bug Bounty",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 7500,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/monash-mbb",
+    "github_repo": null,
+    "wildcard_domains": [
+      "gp.monash.edu"
+    ],
+    "in_scope_domains": [
+      "identity.monash.edu",
+      "mix.monash.edu",
+      "connect.monash.edu",
+      "www.monash.edu",
+      "staff.monash",
+      "apps.connect.monash.edu",
+      "eassessment.monash.edu",
+      "fileshare.ze.monash.edu",
+      "cms.mobile.monash",
+      "mobile.monash",
+      "status.mobile.monash",
+      "monashcollege.edu.au",
+      "online.monash.edu",
+      "apps.apple.com",
+      "play.google.com"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.612647+00:00"
+  },
+  {
+    "id": "bugcrowd_openai-safety",
+    "platform": "Bugcrowd",
+    "name": "Safety Bug Bounty",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 7500,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/openai-safety",
+    "github_repo": null,
+    "wildcard_domains": [
+      "openai.com"
+    ],
+    "in_scope_domains": [
+      "openai.com"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 60,
+    "last_seen": "2026-12-13T17:48:24.612670+00:00"
+  },
+  {
+    "id": "bugcrowd_rapyd",
+    "platform": "Bugcrowd",
+    "name": "Rapyd",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 7500,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/rapyd",
+    "github_repo": null,
+    "wildcard_domains": [
+      "rapyd.net",
+      "korta.is",
+      "rapyd.com",
+      "rapyd.org",
+      "kortathjonustan.is"
+    ],
+    "in_scope_domains": [
+      "api.rapyd.net",
+      "dashboard.rapyd.net",
+      "verify.rapyd.net",
+      "checkout.rapyd.net",
+      "jointhemoment.net"
+    ],
+    "out_of_scope_domains": [
+      "community.rapyd.net",
+      "support.rapyd.net",
+      "docs.rapyd.net",
+      "sandbox.rapyd.net",
+      "ghost.rapyd.net",
+      "neatcommerce.com",
+      "neattest.com",
+      "neat.com.hk",
+      "neat.hk",
+      "neat.wtf"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.612692+00:00"
+  },
+  {
+    "id": "bugcrowd_asana",
+    "platform": "Bugcrowd",
+    "name": "Asana",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 6500,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/asana",
+    "github_repo": null,
+    "wildcard_domains": [
+      "app.asana.com",
+      "asana.biz"
+    ],
+    "in_scope_domains": [
+      "app.asana.com",
+      "asana.com",
+      "apps.apple.com",
+      "play.google.com",
+      "form.asana.com"
+    ],
+    "out_of_scope_domains": [
+      "asana.okta.com",
+      "assets.asana.biz"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.612715+00:00"
+  },
+  {
+    "id": "bugcrowd_backblaze",
+    "platform": "Bugcrowd",
+    "name": "Backblaze",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 6500,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/backblaze",
+    "github_repo": null,
+    "wildcard_domains": [
+      "backblazeb2.com"
+    ],
+    "in_scope_domains": [
+      "play.google.com",
+      "apps.apple.com",
+      "backblaze.com"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.612762+00:00"
+  },
+  {
+    "id": "bugcrowd_bolt-og",
+    "platform": "Bugcrowd",
+    "name": "Bolt Technology O\u00dc",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 6500,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/bolt-og",
+    "github_repo": null,
+    "wildcard_domains": [
+      "boltable.eu"
+    ],
+    "in_scope_domains": [
+      "taxify.eu",
+      "bolt.eu",
+      "new-food.bolt.eu"
+    ],
+    "out_of_scope_domains": [
+      "play.google.com",
+      "apps.apple.com",
+      "test.bolt.eu",
+      "test.taxify.eu",
+      "business-old.bolt.eu"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.612794+00:00"
+  },
+  {
+    "id": "bugcrowd_flourish",
+    "platform": "Bugcrowd",
+    "name": "Flourish",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 6000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/flourish",
+    "github_repo": null,
+    "wildcard_domains": [
+      "kiln.it"
+    ],
+    "in_scope_domains": [
+      "flo.uri.sh",
+      "flourish.studio",
+      "xyzbmojn.net",
+      "flourish-user-templates.com",
+      "flourish-user-preview.com"
+    ],
+    "out_of_scope_domains": [
+      "training.flourish.studio"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.612818+00:00"
+  },
+  {
+    "id": "bugcrowd_intercom",
+    "platform": "Bugcrowd",
+    "name": "Intercom",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 6000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/intercom",
+    "github_repo": null,
+    "wildcard_domains": [
+      "mobile-messenger.intercom.com"
+    ],
+    "in_scope_domains": [
+      "developers.intercom.com",
+      "api.intercom.com",
+      "app.intercom.com",
+      "app.intercom.io",
+      "www.intercom.com",
+      "mcp.intercom.com",
+      "api-iam.intercom.io",
+      "fin.ai",
+      "app.fin.ai"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.612840+00:00"
+  },
+  {
+    "id": "bugcrowd_newrelic-mbb-og-public",
+    "platform": "Bugcrowd",
+    "name": "New Relic Public Bug Bounty Program",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 6000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/newrelic-mbb-og-public",
+    "github_repo": null,
+    "wildcard_domains": [
+      "nr-data.net",
+      "nr-ops.net"
+    ],
+    "in_scope_domains": [
+      "one.newrelic.com",
+      "play.google.com",
+      "apps.apple.com",
+      "docs.newrelic.com",
+      "support.newrelic.com",
+      "forum.newrelic.com",
+      "knowledge.newrelic.com",
+      "learn.newrelic.com",
+      "developer.newrelic.com"
+    ],
+    "out_of_scope_domains": [
+      "status.newrelic.com",
+      "iopipe.com",
+      "newrelic.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.612865+00:00"
+  },
+  {
+    "id": "bugcrowd_northwestern-mutual-mbb-og",
+    "platform": "Bugcrowd",
+    "name": "Northwestern Mutual - Public Bug Bounty",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 6000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/northwestern-mutual-mbb-og",
+    "github_repo": null,
+    "wildcard_domains": [
+      "nml.com",
+      "nmfn.com"
+    ],
+    "in_scope_domains": [
+      "216.20.176.0",
+      "play.google.com",
+      "apps.apple.com"
+    ],
+    "out_of_scope_domains": [
+      "northwesternmutual.com",
+      "servicenmfn.awms.apps.northwesternmutual.com",
+      "servicenmfnstage.awms.apps.northwesternmutual.com",
+      "servicenmfntest.awms.apps.northwesternmutual.com",
+      "service.nmfn.com",
+      "servicestage.nmfn.com",
+      "servicetest.nmfn.com",
+      "calculator.northwesternmutual.com",
+      "gbpwealth.com",
+      "nmresearchlibrary.nml.com",
+      "nwm.com",
+      "m3.nml.com",
+      "mymhs.nmfn.com",
+      "sparks-financial.com",
+      "theandersonfinancialgroupnm.com",
+      "themint.org",
+      "21fiveca.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.612888+00:00"
+  },
+  {
+    "id": "bugcrowd_octopus-og",
+    "platform": "Bugcrowd",
+    "name": "Octopus",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 6000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/octopus-og",
+    "github_repo": null,
+    "wildcard_domains": [
+      "octopus.com"
+    ],
+    "in_scope_domains": [
+      "octopus.com"
+    ],
+    "out_of_scope_domains": [
+      "partners.octopus.com",
+      "octopus.app",
+      "artifactorysample.octopus.com",
+      "bamboosample.octopus.com",
+      "jenkinssample.octopus.com",
+      "teamcitysample.octopus.com",
+      "nexussample.octopus.com",
+      "myget.octopus.com",
+      "trust.octopus.com",
+      "i.octopus.com",
+      "ir.octopus.com",
+      "shop.octopus.com",
+      "portal.octopus.com",
+      "learning.octopus.com",
+      "dev.octopus.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 60,
+    "last_seen": "2026-12-13T17:48:24.612909+00:00"
+  },
+  {
+    "id": "bugcrowd_simplisafe",
+    "platform": "Bugcrowd",
+    "name": "SimpliSafe Managed Bug Bounty Engagement",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 6000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/simplisafe",
+    "github_repo": null,
+    "wildcard_domains": [
+      "prd.aser.simplisafe.com",
+      "prd.webapps.simplisafe.com"
+    ],
+    "in_scope_domains": [
+      "bb1.simplisafe.com",
+      "bb2.simplisafe.com",
+      "cb.simplisafe.com",
+      "webapp.simplisafe.com",
+      "webapp.simplisafe.co.uk",
+      "apps.apple.com",
+      "play.google.com",
+      "mfa.simplisafe.com",
+      "media.simplisafe.com"
+    ],
+    "out_of_scope_domains": [
+      "auth.simplisafe.com",
+      "careers.simplisafe.com",
+      "clicks.simplisafe.com",
+      "library.simplisafe.com",
+      "livechat.simplisafe.com",
+      "press.simplisafe.com",
+      "support.simplisafe.com",
+      "simplisafe.com",
+      "simplisafe.co.uk",
+      "api.prd.commerce.simplisafe.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.612931+00:00"
+  },
+  {
+    "id": "bugcrowd_opera",
+    "platform": "Bugcrowd",
+    "name": "Opera Public Bug Bounty",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 5000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/opera",
+    "github_repo": null,
+    "wildcard_domains": [
+      "opera.software",
+      "osp.opera.software",
+      "opera.technology",
+      "sec-tunnel.com",
+      "opera.com",
+      "opera-mini.net",
+      "opera.news",
+      "operanewsapp.com",
+      "yoyogames.com",
+      "apex-football.com"
+    ],
+    "in_scope_domains": [
+      "auth.opera.com",
+      "accounts.opera.com",
+      "flow.opera.com",
+      "autoupdate.geo.opera.com",
+      "net.geo.opera.com",
+      "download.opera.com",
+      "speeddials.opera.com",
+      "browser-notifications.opera.com",
+      "www.opera.com",
+      "www.operaneon.com",
+      "get.geo.opera.com",
+      "play.google.com",
+      "apps.apple.com",
+      "cryptowallet.opera-api.com",
+      "suggestions.opera-api.com"
+    ],
+    "out_of_scope_domains": [
+      "concurso.opera.com",
+      "investor.opera.com",
+      "help.yoyogames.com",
+      "bugs.yoyogames.com",
+      "admanager.opera.com",
+      "accountsstage.yoyogames.com",
+      "control.gx-servers.opera.com",
+      "help.gx-servers.opera.com",
+      "verizon-us-seattle.opera-mini.net",
+      "verizon-us-lvs-seattle.opera-mini.net",
+      "jobs.opera.com",
+      "verizon-us-lvs-ashburn.opera-mini.net",
+      "interstitial.opera-mini.net",
+      "certs.opera.com",
+      "checkout.opera.com",
+      "contest.opera.com",
+      "catch.opera.com",
+      "wallpaper.opera.com",
+      "tabfulness.opera.com",
+      "32s.opera.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.612952+00:00"
+  },
+  {
+    "id": "bugcrowd_originenergy-og1",
+    "platform": "Bugcrowd",
+    "name": "Origin Energy",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 5000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/originenergy-og1",
+    "github_repo": null,
+    "wildcard_domains": [
+      "origindigital-pac.com.au",
+      "odcdn.com.au",
+      "support.originenergy.com.au",
+      "api.originenergy.com.au",
+      "download.originenergy.com.au"
+    ],
+    "in_scope_domains": [
+      "dataportal.originenergy.com.au",
+      "www.winconnect.com.au",
+      "customerportal.winconnect.com.au",
+      "portal.myconnect.com.au",
+      "myconnect.com.au",
+      "hub.myconnect.com.au",
+      "ssu.staging.myconnect.com.au",
+      "portal.anz.kinergysolutions.com",
+      "portal-api.anz.kinergysolutions.com",
+      "portal.originzero.com.au",
+      "api-portal.originzero.com.au",
+      "sign.originzero.com.au",
+      "businessportal.origin.com.au",
+      "api-businessportal.origin.com.au"
+    ],
+    "out_of_scope_domains": [
+      "www.originenergy.com.au",
+      "auth.api.originenergy.com.au",
+      "origin-energy.formstack.com",
+      "ssu.myconnect.com.au",
+      "reneweclipse.originenergy.com.au",
+      "api.rx.originenergy.com.au",
+      "www.compareandconnect.com.au",
+      "agent.compareandconnect.com.au",
+      "fastconnect.co.nz",
+      "yourporter.com.au",
+      "raywhitehomenow.com",
+      "www.solarquotes.com.au",
+      "manufacturers.solarquotes.com.au"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.612973+00:00"
+  },
+  {
+    "id": "bugcrowd_plusgrade-mbb-public",
+    "platform": "Bugcrowd",
+    "name": "Plusgrade Loyalty Public Program",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 5000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/plusgrade-mbb-public",
+    "github_repo": null,
+    "wildcard_domains": [
+      "points.com"
+    ],
+    "in_scope_domains": [],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 60,
+    "last_seen": "2026-12-13T17:48:24.613002+00:00"
+  },
+  {
+    "id": "bugcrowd_thetradedesk-mbb",
+    "platform": "Bugcrowd",
+    "name": "The Trade Desk",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 5000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/thetradedesk-mbb",
+    "github_repo": null,
+    "wildcard_domains": [
+      "thetradedesk.com",
+      "adsrvr.org"
+    ],
+    "in_scope_domains": [
+      "open.sincera.io",
+      "desk.thetradedesk.com",
+      "api.thetradedesk.com",
+      "auth.thetradedesk.com",
+      "partner.thetradedesk.com",
+      "www.thetradedesk.com",
+      "ops-sso.adsrvr.org",
+      "myopenpass.com",
+      "auth.myopenpass.com",
+      "partner.myopenpass.com",
+      "atlantis-ext.myopenpass.com",
+      "prod.uidapi.com",
+      "prod.euid.eu",
+      "core-prod.uidapi.com",
+      "optout-prod.uidapi.com"
+    ],
+    "out_of_scope_domains": [
+      "investors.thetradedesk.com",
+      "ask.thetradedesk.com",
+      "www.thetradedeskedgeacademy.com",
+      "openpass.thetradedesk.com",
+      "unifiedid.com",
+      "euid.eu",
+      "stationery.thetradedesk.com",
+      "bynder.thetradedesk.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.613024+00:00"
+  },
+  {
+    "id": "bugcrowd_tripadvisor-bb-og",
+    "platform": "Bugcrowd",
+    "name": "Tripadvisor",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 5000,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/tripadvisor-bb-og",
+    "github_repo": null,
+    "wildcard_domains": [
+      "vacationhomerentals.com",
+      "holidaylettings.com",
+      "flipkey.com",
+      "niumba.com",
+      "housetrip.com",
+      "bokundemo.com",
+      "bokuntest.com"
+    ],
+    "in_scope_domains": [
+      "api.production.cde.tamg.cloud",
+      "partnerapi.tapayments.com",
+      "partnerapi1.tapayments.com",
+      "partnerapi2.tapayments.com",
+      "walletproxy.tapayments.com",
+      "walletproxy1.tapayments.com",
+      "walletproxy2.tapayments.com",
+      "www.tripadvisor.com",
+      "api.tripadvisor.com",
+      "service.platform.tripadvisor.com",
+      "gwapi.tripadvisor.com",
+      "gwapi1.tripadvisor.com",
+      "gwapi2.tripadvisor.com",
+      "play.google.com",
+      "apps.apple.com"
+    ],
+    "out_of_scope_domains": [
+      "bokun.eu",
+      "bokun.website",
+      "bokun.tools",
+      "bokun.team",
+      "ir.tripadvisor.com",
+      "tripadviser.at",
+      "tripadvisor.cn",
+      "spotlight-dev.tripadvisor.com",
+      "careers.tripadvisor.com",
+      "bokun.io",
+      "bokun.is",
+      "bokun.com",
+      "bokun.app",
+      "experiences.zone",
+      "travelermail.com",
+      "bokunmobile.website"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.613045+00:00"
+  },
+  {
+    "id": "bugcrowd_arlo",
+    "platform": "Bugcrowd",
+    "name": "Arlo Cash Rewards",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 4500,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/arlo",
+    "github_repo": null,
+    "wildcard_domains": [
+      "arloxcld.com",
+      "arlocloud.com"
+    ],
+    "in_scope_domains": [
+      "beta.arlo.com",
+      "mcs.arlo.com",
+      "my.arlo.com",
+      "myapi.arlo.com",
+      "www.arlo.com",
+      "updates.arlo.com",
+      "partnerapi.arlo.com"
+    ],
+    "out_of_scope_domains": [
+      "community.arlo.com",
+      "investor.arlo.com",
+      "research.arlo.com",
+      "survey.arlo.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.613066+00:00"
+  },
+  {
+    "id": "bugcrowd_bitgo-mbb-og-public",
+    "platform": "Bugcrowd",
+    "name": "BitGo Managed Public Bug Bounty Engagement",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 4500,
+    "currency": "USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://bugcrowd.com/engagements/bitgo-mbb-og-public",
+    "github_repo": null,
+    "wildcard_domains": [
+      "bitgo.com"
+    ],
+    "in_scope_domains": [
+      "app.bitgo.com",
+      "app.bitgo-test.com",
+      "bitgo.ae",
+      "usdstandard.com"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.613087+00:00"
+  },
+  {
+    "id": "yeswehack_doctolib-public-bug-bounty-program",
+    "platform": "YesWeHack",
+    "name": "Doctolib",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 50000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/doctolib-public-bug-bounty-program",
+    "github_repo": null,
+    "wildcard_domains": [
+      "siilo.com"
+    ],
+    "in_scope_domains": [
+      "apps.apple.com",
+      "play.google.com"
+    ],
+    "out_of_scope_domains": [
+      "store.doctolib.com",
+      "media.doctolib.com",
+      "pro-app.doctolib.com",
+      "developers.doctolib.com",
+      "doctocommit.doctolib.fr",
+      "share.doctolib.net",
+      "doctolib-ps-ehr-downloads.s3.amazonaws.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 75,
+    "last_seen": "2026-12-13T17:48:24.613111+00:00"
+  },
+  {
+    "id": "yeswehack_ovh",
+    "platform": "YesWeHack",
+    "name": "OVHcloud",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 12500,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/ovh",
+    "github_repo": null,
+    "wildcard_domains": [
+      "soyoustart.com"
+    ],
+    "in_scope_domains": [
+      "api.ovh.com",
+      "www.ovh.com"
+    ],
+    "out_of_scope_domains": [
+      "osp.ovh.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 75,
+    "last_seen": "2026-12-13T17:48:24.613133+00:00"
+  },
+  {
+    "id": "yeswehack_infomaniak-bug-bounty-program",
+    "platform": "YesWeHack",
+    "name": "Infomaniak Bug Bounty program",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 7000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/infomaniak-bug-bounty-program",
+    "github_repo": "https://github.com/Infomaniak/desktop-kDrive",
+    "wildcard_domains": [
+      "kdrive.infomaniak.com",
+      "kchat.infomaniak.com",
+      "vod2.infomaniak.com",
+      "infomaniak.com"
+    ],
+    "in_scope_domains": [
+      "login.infomaniak.com",
+      "manager.infomaniak.com",
+      "shop.infomaniak.com",
+      "ksuite.infomaniak.com",
+      "www.infomaniak.com",
+      "api.infomaniak.com",
+      "calendar.infomaniak.com",
+      "chk.infomaniak.com",
+      "contacts.infomaniak.com",
+      "etickets.infomaniak.com",
+      "kmeet.infomaniak.com",
+      "kpaste.infomaniak.com",
+      "mail.infomaniak.com",
+      "player-radio.infomaniak.com",
+      "sync.infomaniak.com"
+    ],
+    "out_of_scope_domains": [
+      "acronis.infomaniak.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.613183+00:00"
+  },
+  {
+    "id": "yeswehack_telenor-sweden-public-bug-bounty-program",
+    "platform": "YesWeHack",
+    "name": "Telenor Sweden Public Bug Bounty Program",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 6000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/telenor-sweden-public-bug-bounty-program",
+    "github_repo": null,
+    "wildcard_domains": [
+      "signin.telenor.se",
+      "profile.telenor.se",
+      "mitt.vimla.se",
+      "api.vimla.se",
+      "foretagsportalen.telenor.se",
+      "mittforetag.telenor.se",
+      "inpli.se",
+      "telenorinpli.se",
+      "telenor.se",
+      "vimla.work"
+    ],
+    "in_scope_domains": [
+      "telenor.se",
+      "vimla.se",
+      "ownit.se",
+      "play.google.com"
+    ],
+    "out_of_scope_domains": [
+      "tseconnect.telenor.se",
+      "mediearkivet.telenor.se",
+      "tseflowscape.telenor.se",
+      "merchportal.telenor.se",
+      "villafiber.telenor.se",
+      "careers.telenor.se",
+      "play.ownit.se",
+      "stream.telenor.se",
+      "tv.telenor.se",
+      "play-stb.ownit.se",
+      "on.vimla.se",
+      "vdp.telenor.se",
+      "bbcust.telenor.se",
+      "cust.telenor.se",
+      "sme.telenor.se",
+      "cust.bredbandsbolaget.se",
+      "customers.ownit.se",
+      "cust.ownit.se",
+      "tc.ownit.se",
+      "butik.vimla.se",
+      "faq.vimla.se",
+      "status.vimla.se",
+      "stage-vimla-se.vimla.io",
+      "admin-stage.tv.telenor.se"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.613208+00:00"
+  },
+  {
+    "id": "yeswehack_louis-vuitton-malletier-public-bug-bounty-program",
+    "platform": "YesWeHack",
+    "name": "Louis Vuitton Malletier - Public Bug Bounty Program",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 5000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/louis-vuitton-malletier-public-bug-bounty-program",
+    "github_repo": null,
+    "wildcard_domains": [
+      "api.louisvuitton.com"
+    ],
+    "in_scope_domains": [
+      "apps.apple.com",
+      "play.google.com",
+      "appgallery.huawei.com"
+    ],
+    "out_of_scope_domains": [
+      "louisvuitton.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.613232+00:00"
+  },
+  {
+    "id": "yeswehack_atg-public-bug-bounty-program",
+    "platform": "YesWeHack",
+    "name": "ATG Public Bug Bounty Program",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 4000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/atg-public-bug-bounty-program",
+    "github_repo": null,
+    "wildcard_domains": [
+      "atg.se"
+    ],
+    "in_scope_domains": [
+      "www.atg.se",
+      "api.atg.se",
+      "iam.atg.se",
+      "apps.apple.com",
+      "play.google.com"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.613264+00:00"
+  },
+  {
+    "id": "yeswehack_datadome-bug-bounty",
+    "platform": "YesWeHack",
+    "name": "DataDome Bug Bounty",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 3000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/datadome-bug-bounty",
+    "github_repo": null,
+    "wildcard_domains": [
+      "captcha-delivery.com"
+    ],
+    "in_scope_domains": [
+      "app.datadome.co",
+      "api-app.datadome.co",
+      "customer-api.datadome.co",
+      "api.datadome.co",
+      "api-js.datadome.co",
+      "auth.datadome.co",
+      "datadome.co"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.613286+00:00"
+  },
+  {
+    "id": "yeswehack_grw-trading-fze-bug-bounty-program",
+    "platform": "YesWeHack",
+    "name": "GRW Trading FZE - Open Bug Bounty Program",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 3000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/grw-trading-fze-bug-bounty-program",
+    "github_repo": null,
+    "wildcard_domains": [
+      "grwtrading.com",
+      "dropxl.com"
+    ],
+    "in_scope_domains": [],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 60,
+    "last_seen": "2026-12-13T17:48:24.613309+00:00"
+  },
+  {
+    "id": "yeswehack_vidaxl-services-open-bug-bounty-program",
+    "platform": "YesWeHack",
+    "name": "vidaXL Services - Open Bug Bounty Program",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 3000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/vidaxl-services-open-bug-bounty-program",
+    "github_repo": null,
+    "wildcard_domains": [
+      "vidaxl.org",
+      "vidaxl.io",
+      "vidaxl.net"
+    ],
+    "in_scope_domains": [],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 60,
+    "last_seen": "2026-12-13T17:48:24.613328+00:00"
+  },
+  {
+    "id": "yeswehack_expressvpn-bug-bounty-program",
+    "platform": "YesWeHack",
+    "name": "ExpressVPN - Bug Bounty Program",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 2500,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/expressvpn-bug-bounty-program",
+    "github_repo": "https://github.com/expressvpn/lightway",
+    "wildcard_domains": [
+      "expressvpn.com",
+      "xvtest.net",
+      "xvservice.net",
+      "polymoon.it"
+    ],
+    "in_scope_domains": [
+      "app.expressmailguard.com",
+      "expressvpn.jobs",
+      "xv-cp.apis-staging.xvtest.net",
+      "cp.expressapisv2.net",
+      "api.expressvpn.com",
+      "api.enc.kape.com",
+      "api.dbs.kape.com",
+      "api.dts.kape.com",
+      "api.blts.kape.com",
+      "api.pcrs.kape.com",
+      "api.jwks.kape.com",
+      "it.xvservice.net",
+      "1pw-scim.prd.iat.it.xvservice.net",
+      "gatekeeper.prd.iat.it.xvservice.net",
+      "iat.it.xvservice.net"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.613369+00:00"
+  },
+  {
+    "id": "yeswehack_programmes-de-primes-aux-bogues-du-gouvernement-du-quebec-cgcd",
+    "platform": "YesWeHack",
+    "name": "Programme de prime aux bogues du Gouvernement du Qu\u00e9bec",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 2000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/programmes-de-primes-aux-bogues-du-gouvernement-du-quebec-cgcd",
+    "github_repo": null,
+    "wildcard_domains": [
+      "cyber.gouv.qc.ca"
+    ],
+    "in_scope_domains": [
+      "auth-ywh.it.authentification.si.gouv.qc.ca"
+    ],
+    "out_of_scope_domains": [
+      "www.cyber.gouv.qc.ca",
+      "poc-op-ywh.it.authentification.si.gouv.qc.ca"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 60,
+    "last_seen": "2026-12-13T17:48:24.613397+00:00"
+  },
+  {
+    "id": "yeswehack_vfs-global-bug-bounty-program",
+    "platform": "YesWeHack",
+    "name": "VFS Global Bug Bounty Program",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 1500,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/vfs-global-bug-bounty-program",
+    "github_repo": null,
+    "wildcard_domains": [
+      "vfsevisa.com",
+      "onevasco.com",
+      "directverify.in",
+      "docswallet.com",
+      "vfsglobal.by",
+      "vfsai.com"
+    ],
+    "in_scope_domains": [
+      "www.vfsvisaonline.com",
+      "biometservices.com",
+      "agents.tasheer.com",
+      "equatorialguinea-evisa.com",
+      "online.srilankaevisa.lk",
+      "vfs.mioot.com",
+      "vfseu.mioot.com",
+      "indonesiavoa.vfsevisa.id",
+      "vc.tasheer.com",
+      "cicforms.mioot.com",
+      "vfsforms.mioot.com",
+      "mohesr.vfsglobal.com",
+      "phlonline.vfsevisa.cn",
+      "phlportal.vfsevisa.cn",
+      "evisa.gov.mz"
+    ],
+    "out_of_scope_domains": [
+      "india-usa.vfsglobal.com",
+      "vire.vfsglobal.com",
+      "vfsglobal.com.ru",
+      "myeasydocs.co.il",
+      "nssr-7.vfsglobal.com",
+      "uat-lift.vfsglobal.com",
+      "liftassets.vfsglobal.com",
+      "ukvitest.vfsglobal.com",
+      "online.vfsevisa.com",
+      "portal.vfsevisa.com",
+      "egonline.vfsevisa.com",
+      "vdp.vfsglobal.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 85,
+    "last_seen": "2026-12-13T17:48:24.613421+00:00"
+  },
+  {
+    "id": "yeswehack_yes-we-hack",
+    "platform": "YesWeHack",
+    "name": "YesWeHack",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 15000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/yes-we-hack",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "yeswehack.com",
+      "api.yeswehack.com",
+      "apps.yeswehack.com",
+      "www.yeswehack.com"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 60,
+    "last_seen": "2026-12-13T17:48:24.613443+00:00"
+  },
+  {
+    "id": "yeswehack_teamviewer-bounty-program",
+    "platform": "YesWeHack",
+    "name": "TeamViewer - Bounty Program",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 10000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/teamviewer-bounty-program",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "www.teamviewer.com",
+      "web.teamviewer.com",
+      "account.teamviewer.com",
+      "login.teamviewer.com",
+      "play.google.com",
+      "apps.apple.com"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 60,
+    "last_seen": "2026-12-13T17:48:24.613466+00:00"
+  },
+  {
+    "id": "yeswehack_mon-espace-sante-mes",
+    "platform": "YesWeHack",
+    "name": "Mon Espace Sant\u00e9 (MES)",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 8000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/mon-espace-sante-mes",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "www.monespacesante.fr",
+      "admincms.monespacesante.fr",
+      "adminstore.monespacesante.fr",
+      "api.monespacesante.fr",
+      "auth.monespacesante.fr",
+      "cms.monespacesante.fr",
+      "editeur.api.monespacesante.fr",
+      "editeurs.monespacesante.fr",
+      "knowage.monespacesante.fr",
+      "support.monespacesante.fr",
+      "api.editeur.preprod.monespacesante.fr",
+      "api.preprod.monespacesante.fr",
+      "auth.preprod.monespacesante.fr",
+      "preprod.api.monespacesante.fr",
+      "preprod.auth.monespacesante.fr"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 45,
+    "last_seen": "2026-12-13T17:48:24.613488+00:00"
+  },
+  {
+    "id": "yeswehack_outscale",
+    "platform": "YesWeHack",
+    "name": "3DS OUTSCALE",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 5000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/outscale",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "cockpit-eu-west-2.outscale.com",
+      "fcu.eu-west-2.outscale.com",
+      "lbu.eu-west-2.outscale.com",
+      "oos.eu-west-2.outscale.com",
+      "eim.eu-west-2.outscale.com",
+      "directlink.eu-west-2.outscale.com"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 45,
+    "last_seen": "2026-12-13T17:48:24.613509+00:00"
+  },
+  {
+    "id": "yeswehack_maya-public-bug-bounty-program",
+    "platform": "YesWeHack",
+    "name": "Maya - Public Bug Bounty Program",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 5000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/maya-public-bug-bounty-program",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "play.google.com",
+      "apps.apple.com",
+      "appgallery.huawei.com",
+      "api.paymaya.com",
+      "pg.paymaya.com",
+      "payoutapi.maya.ph",
+      "op.paymaya.com",
+      "connect.paymaya.com",
+      "paymayabiller-prod.paymaya.com"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 45,
+    "last_seen": "2026-12-13T17:48:24.613532+00:00"
+  },
+  {
+    "id": "yeswehack_onedoc-sa-bug-bounty-program",
+    "platform": "YesWeHack",
+    "name": "OneDoc",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 5000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/onedoc-sa-bug-bounty-program",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "www.onedoc.ch",
+      "pro.onedoc.ch",
+      "api.onedoc.ch",
+      "telehealth.onedoc.ch"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 45,
+    "last_seen": "2026-12-13T17:48:24.613553+00:00"
+  },
+  {
+    "id": "yeswehack_paddle-com-public-bug-bounty-program",
+    "platform": "YesWeHack",
+    "name": "Paddle.com Public Bug Bounty Program",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 5000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/paddle-com-public-bug-bounty-program",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "vendors.paddle.com",
+      "sandbox-vendors.paddle.com",
+      "api.paddle.com",
+      "sandbox-api.paddle.com",
+      "sandbox-checkout-service.paddle.com",
+      "sandbox-buy.paddle.com",
+      "paddle.net",
+      "customer-portal.paddle.com",
+      "login.paddle.com",
+      "sandbox-login.paddle.com",
+      "www.paddle.com",
+      "developer.paddle.com"
+    ],
+    "out_of_scope_domains": [
+      "checkout-service.paddle.com",
+      "buy.paddle.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 45,
+    "last_seen": "2026-12-13T17:48:24.613575+00:00"
+  },
+  {
+    "id": "yeswehack_swiss-post",
+    "platform": "YesWeHack",
+    "name": "Swiss Post",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 5000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/swiss-post",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "account.post.ch",
+      "shop.post.ch",
+      "service.post.ch",
+      "play.google.com",
+      "apps.apple.com",
+      "billingonline.post.ch"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 45,
+    "last_seen": "2026-12-13T17:48:24.613595+00:00"
+  },
+  {
+    "id": "yeswehack_harman-international-public-bug-bounty",
+    "platform": "YesWeHack",
+    "name": "Harman International Lifestyle Products & Services",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 4000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/harman-international-public-bug-bounty",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "events.onecloud.harman.com",
+      "ota.onecloud.harman.com",
+      "apis.onecloud.harman.com",
+      "edgeapis.onecloud.harman.com",
+      "apps.apple.com",
+      "play.google.com",
+      "tms.onecloud.harman.com",
+      "quantum-events.onecloud.harman.com",
+      "bluetooth-events.onecloud.harman.com"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 45,
+    "last_seen": "2026-12-13T17:48:24.613618+00:00"
+  },
+  {
+    "id": "yeswehack_mediamarktsaturn-bug-bounty-program",
+    "platform": "YesWeHack",
+    "name": "MediaMarktSaturn Bug Bounty Program",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 4000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/mediamarktsaturn-bug-bounty-program",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "www.mediamarkt.de",
+      "www.saturn.de",
+      "www.mediamarkt.com.tr",
+      "www.mediaworld.it",
+      "www.mediamarkt.pl",
+      "www.mediamarkt.ch",
+      "www.mediamarkt.es",
+      "www.mediamarkt.nl",
+      "www.mediamarkt.be",
+      "www.mediamarkt.hu",
+      "www.mediamarkt.at",
+      "play.google.com",
+      "apps.apple.com"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 45,
+    "last_seen": "2026-12-13T17:48:24.613641+00:00"
+  },
+  {
+    "id": "yeswehack_boursobank-bug-bounty-program",
+    "platform": "YesWeHack",
+    "name": "BoursoBank Bug Bounty Program",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 3000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/boursobank-bug-bounty-program",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "play.google.com",
+      "apps.apple.com",
+      "api.boursobank.com",
+      "clients.boursobank.com",
+      "tradingboard.boursobank.com",
+      "www.boursobank.com"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 45,
+    "last_seen": "2026-12-13T17:48:24.613663+00:00"
+  },
+  {
+    "id": "yeswehack_bug-bounty-program-blablacar",
+    "platform": "YesWeHack",
+    "name": "Bug Bounty Program - BlaBlaCar",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 3000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/bug-bounty-program-blablacar",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "play.google.com",
+      "itunes.apple.com"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 20,
+    "last_seen": "2026-12-13T17:48:24.613685+00:00"
+  },
+  {
+    "id": "yeswehack_dana-bug-bounty-program",
+    "platform": "YesWeHack",
+    "name": "DANA Bug Bounty Program",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 3000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/dana-bug-bounty-program",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "play.google.com",
+      "apps.apple.com",
+      "m.dana.id",
+      "mgs-gw.m.dana.id"
+    ],
+    "out_of_scope_domains": [
+      "webdev.dana.id",
+      "wp.dana.id",
+      "fiat.dana.id",
+      "cmsdev.dana.id",
+      "techops.dana.id",
+      "dm.dana.id",
+      "encrypt.dana.id",
+      "dana.id"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 45,
+    "last_seen": "2026-12-13T17:48:24.613707+00:00"
+  },
+  {
+    "id": "yeswehack_vincisa-public-program",
+    "platform": "YesWeHack",
+    "name": "VINCI SA - Public program",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 3000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/vincisa-public-program",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "www.vinci.com",
+      "leonard.vinci.com",
+      "castor.vinci.com",
+      "survey.vinci.com",
+      "www.fondation-vinci.com",
+      "www.lab-recherche-environnement.org",
+      "www.vinci-vie.fr",
+      "www.trajeoh.com",
+      "actionnaires.vinci.com",
+      "emag.vinci.com",
+      "boost.vinci.com",
+      "jobs.vinci.com",
+      "solutions-environnement.vinci.com",
+      "essentiel.vinci.com",
+      "essentials.vinci.com"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 45,
+    "last_seen": "2026-12-13T17:48:24.613729+00:00"
+  },
+  {
+    "id": "yeswehack_toom-baumarkt-gmbh-bug-bounty-program",
+    "platform": "YesWeHack",
+    "name": "toom Baumarkt GmbH - Webshop",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 3000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/toom-baumarkt-gmbh-bug-bounty-program",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "toom.de",
+      "api.toom.de"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 20,
+    "last_seen": "2026-12-13T17:48:24.613766+00:00"
+  },
+  {
+    "id": "yeswehack_decathlon",
+    "platform": "YesWeHack",
+    "name": "DECATHLON",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 2500,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/decathlon",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "apps.apple.com",
+      "play.google.com"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 20,
+    "last_seen": "2026-12-13T17:48:24.613790+00:00"
+  },
+  {
+    "id": "yeswehack_harman-international-web-applications",
+    "platform": "YesWeHack",
+    "name": "HARMAN International - Web Applications",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 2500,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/harman-international-web-applications",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "www.jbl.com",
+      "www.lexicon.com",
+      "www.harmanaudio.com",
+      "www.harmankardon.com",
+      "www.akg.com",
+      "us.marklevinson.com",
+      "www.jbl.at",
+      "www.harmanaudio.at",
+      "www.harmankardon.at",
+      "be.jbl.com",
+      "be.harmanaudio.com",
+      "www.harmankardon.be",
+      "ch.jbl.com",
+      "ch.harmanaudio.com",
+      "www.harmankardon.ch"
+    ],
+    "out_of_scope_domains": [
+      "cloud.cloud2.harmanaudio.com",
+      "cloud.cloud1.harmanaudio.com",
+      "cloud.cloud3.harmanaudio.com",
+      "secondchance.jbl.com",
+      "devicedb.roonlabs.net"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 45,
+    "last_seen": "2026-12-13T17:48:24.613815+00:00"
+  },
+  {
+    "id": "yeswehack_otto-de-bug-bounty",
+    "platform": "YesWeHack",
+    "name": "OTTO.DE Bug Bounty",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 2500,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/otto-de-bug-bounty",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "play.google.com",
+      "apps.apple.com",
+      "www.lascana.de",
+      "www.teleoptiprd.otto.de",
+      "mmp.otto.de",
+      "orbidder.otto.de",
+      "supplier-connect.otto.de",
+      "retail-api.otto.de"
+    ],
+    "out_of_scope_domains": [
+      "www.otto.de",
+      "keycloak.apps.otto.de"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 45,
+    "last_seen": "2026-12-13T17:48:24.613837+00:00"
+  },
+  {
+    "id": "yeswehack_bookbeat",
+    "platform": "YesWeHack",
+    "name": "BookBeat",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 2000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/bookbeat",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "www.bookbeat.com",
+      "api.bookbeat.com",
+      "search-api.bookbeat.com",
+      "play.google.com",
+      "apps.apple.com",
+      "edge.bookbeat.com"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 45,
+    "last_seen": "2026-12-13T17:48:24.613858+00:00"
+  },
+  {
+    "id": "yeswehack_dossier-medical-partage-program",
+    "platform": "YesWeHack",
+    "name": "Dossier Medical Partag\u00e9 Bug Bounty Program",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 2000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/dossier-medical-partage-program",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "www.dmp.fr",
+      "www.dmp.gouv.fr",
+      "api.dmp.gouv.fr",
+      "auth.dmp.gouv.fr",
+      "wps-cps.dmp.gouv.fr",
+      "wps-cps.cv.dmp.gouv.fr",
+      "web-mh.dmp.gouv.fr",
+      "lps.dmp.gouv.fr",
+      "lps2.dmp.gouv.fr",
+      "sip2.dmp.gouv.fr"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 45,
+    "last_seen": "2026-12-13T17:48:24.613882+00:00"
+  },
+  {
+    "id": "yeswehack_moneybox-bug-bounty",
+    "platform": "YesWeHack",
+    "name": "Moneybox Bug Bounty",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 2000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/moneybox-bug-bounty",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "api.moneyboxapp.com",
+      "admin.moneyboxapp.org",
+      "admin-roundups.moneyboxapp.org",
+      "apps.apple.com",
+      "play.google.com",
+      "sycamore.moneyboxapp.org"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 45,
+    "last_seen": "2026-12-13T17:48:24.613904+00:00"
+  },
+  {
+    "id": "yeswehack_swapcard",
+    "platform": "YesWeHack",
+    "name": "Swapcard",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 2000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/swapcard",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "api.swapcard.com",
+      "chat-api.swapcard.com",
+      "developer.swapcard.com",
+      "login.swapcard.com",
+      "studio-api.swapcard.com",
+      "app.swapcard.com",
+      "studio.swapcard.com",
+      "team.swapcard.com",
+      "apps.apple.com",
+      "play.google.com",
+      "img.swapcard.com",
+      "t.swapcard.com"
+    ],
+    "out_of_scope_domains": [
+      "page.swapcard.com",
+      "l.swapcard.com",
+      "c.swapcard.com",
+      "survey.swapcard.com"
+    ],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 45,
+    "last_seen": "2026-12-13T17:48:24.613926+00:00"
+  },
+  {
+    "id": "yeswehack_zecible-public-bug-bounty-program",
+    "platform": "YesWeHack",
+    "name": "ZECIBLE PUBLIC BUG BOUNTY PROGRAM",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 2000,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/zecible-public-bug-bounty-program",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "ywh.zcb.fr",
+      "ywh.comptage.zecible.fr",
+      "ywh.static.zecible.fr",
+      "ywh.fichiers.zecible.fr",
+      "ywh.mydata.zecible.fr",
+      "ywh.admin.zecible.fr",
+      "ywh.api.zecible.fr",
+      "ywh.dev.zecible.fr",
+      "ywh.crons.zecible.fr",
+      "ywh.routage.zecible.fr",
+      "ywh.update.zecible.fr",
+      "git.notebleue.pro",
+      "registre.notebleue.pro",
+      "svn.notebleue.pro",
+      "todo.notebleue.pro"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 45,
+    "last_seen": "2026-12-13T17:48:24.613949+00:00"
+  },
+  {
+    "id": "yeswehack_ooredoo-qpsc-bug-bounty-program",
+    "platform": "YesWeHack",
+    "name": "Ooredoo QPSC - Customer Portal Bug Bounty Program",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 1500,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/ooredoo-qpsc-bug-bounty-program",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "www.ooredoo.qa",
+      "mobile.ooredoo.qa",
+      "selfcare.ooredoo.qa",
+      "play.google.com",
+      "apps.apple.com"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 45,
+    "last_seen": "2026-12-13T17:48:24.613972+00:00"
+  },
+  {
+    "id": "yeswehack_sante-publique-france-bugbounty-public-program",
+    "platform": "YesWeHack",
+    "name": "Sant\u00e9 Publique France Bug Bounty Program",
+    "kind": "Web2 Bug Bounty",
+    "reward_pool_usd": 1500,
+    "currency": "EUR / USD",
+    "chain": "Web2 / API",
+    "status": "live",
+    "url": "https://yeswehack.com/programs/sante-publique-france-bugbounty-public-program",
+    "github_repo": null,
+    "wildcard_domains": [],
+    "in_scope_domains": [
+      "www.onsexprime.fr",
+      "www.1000-premiers-jours.fr",
+      "mangerbouger.fr",
+      "sso.mangerbouger.fr",
+      "vaccination-info-service.fr",
+      "professionnels.vaccination-info-service.fr",
+      "www.vivre-avec-la-chaleur.fr",
+      "www.tabac-info-service.fr"
+    ],
+    "out_of_scope_domains": [],
+    "requires_kyc": false,
+    "payout_wallet": {
+      "network": "USD / Platform Escrow",
+      "address": ""
+    },
+    "actionability_score": 45,
+    "last_seen": "2026-12-13T17:48:24.613997+00:00"
   }
 ]

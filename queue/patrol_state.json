@@ -62,9 +62,39 @@
         "rel_path": "svm/wormhole-core-shims/anchor/programs/wormhole-vaa-verification-comparison/src/instructions/consume_vaa.rs"
       },
       "report_path": "reports/wormhole_foundation_critical_report.md"
+    },
+    "bugcrowd_auth0-okta": {
+      "name": "Auth0 by Okta",
+      "github_repo": "https://github.com/auth0/auth0.js",
+      "pushed_at": "2026-12-11T19:22:25Z",
+      "last_scanned_utc": "2026-12-13T17:48:21.774160+00:00",
+      "findings_total": 0,
+      "critical_high": 0,
+      "top_finding": null,
+      "report_path": ""
+    },
+    "hackerone_toolsforhumanity": {
+      "name": "Tools for Humanity",
+      "github_repo": "https://github.com/worldcoin/orb-core",
+      "pushed_at": "2026-12-01T17:03:37Z",
+      "last_scanned_utc": "2026-12-13T17:48:21.774160+00:00",
+      "findings_total": 0,
+      "critical_high": 0,
+      "top_finding": null,
+      "report_path": ""
+    },
+    "hackerone_coinbase": {
+      "name": "Coinbase",
+      "github_repo": "https://github.com/coinbase/cb-mpc",
+      "pushed_at": "2026-12-04T18:44:53Z",
+      "last_scanned_utc": "2026-12-13T17:48:21.774160+00:00",
+      "findings_total": 0,
+      "critical_high": 0,
+      "top_finding": null,
+      "report_path": ""
     }
   },
-  "last_patrol_utc": "2026-12-13T17:32:29.412535+00:00",
+  "last_patrol_utc": "2026-12-13T17:48:21.774160+00:00",
   "source_statuses": {
     "Cantina": {
       "source": "Cantina",
@@ -83,6 +113,50 @@
       "status": "ok",
       "count": 5,
       "detail": ""
+    },
+    "HackerOne": {
+      "source": "HackerOne",
+      "status": "ok",
+      "count": 40,
+      "detail": ""
+    },
+    "Bugcrowd": {
+      "source": "Bugcrowd",
+      "status": "ok",
+      "count": 40,
+      "detail": ""
+    },
+    "YesWeHack": {
+      "source": "YesWeHack",
+      "status": "ok",
+      "count": 37,
+      "detail": ""
+    }
+  },
+  "web2_surface_targets": {
+    "hackerone_spotify": {
+      "name": "Spotify",
+      "last_probed_utc": "2026-12-13T17:48:21.774160+00:00",
+      "subdomains": 12,
+      "live_hosts": 4,
+      "findings": 0,
+      "report_path": ""
+    },
+    "hackerone_airbnb": {
+      "name": "Airbnb",
+      "last_probed_utc": "2026-12-13T17:48:21.774160+00:00",
+      "subdomains": 9,
+      "live_hosts": 5,
+      "findings": 0,
+      "report_path": ""
+    },
+    "hackerone_eternal": {
+      "name": "Eternal",
+      "last_probed_utc": "2026-12-13T17:48:21.774160+00:00",
+      "subdomains": 20,
+      "live_hosts": 4,
+      "findings": 0,
+      "report_path": ""
     }
   }
 }
