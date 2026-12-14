@@ -1,24 +1,24 @@
 # BountyFinder Autonomous Patrol Summary
 
-- **Run Time (UTC):** 2026-12-13 17:53 UTC
-- **Active Priority Targets:** 132 (`0` new, `0` retired)
+- **Run Time (UTC):** 2026-12-14 13:21 UTC
+- **Active Priority Targets:** 132 (`2` new, `2` retired)
 - **Source Health:** `Cantina`=ok (10) | `Code4rena`=no_results (0) | `Immunefi`=ok (5) | `HackerOne`=ok (40) | `Bugcrowd`=ok (40) | `YesWeHack`=ok (37)
 
 ## Top Scanned Code Repositories
 
 | Protocol | Platform | Reward Pool | KYC | Repo | Critical/High Hits | Report |
 |---|---|---:|:---:|---|---:|---|
-| Cloudflare Public Bug Bounty | HackerOne | $10,000 | No | https://github.com/cloudflare/vinext | 0 / 3 | — |
-| Exodus | HackerOne | $10,000 | No | https://github.com/ExodusOSS/bytes | 0 / 0 | — |
-| OKG | HackerOne | $10,000 | No | https://github.com/okx/go-wallet-sdk | 0 / 0 | — |
+| Vercel | HackerOne | $10,000 | No | https://github.com/better-auth/better-auth | 1 / 5 | `reports/vercel_high_report.md` |
+| Slack | HackerOne | $10,000 | No | https://github.com/slackhq/nebula | 0 / 0 | — |
+| Arc | HackerOne | $10,000 | No | https://github.com/circlefin/arc-node | 4 / 8 | `reports/arc_high_report.md` |
 
 ## Top Web2 Attack-Surface Probes (`subfinder` + `httpx`)
 
 | Program | Platform | Max Reward | Subdomains | Live Hosts | Candidates | Report |
 |---|---|---:|---:|---:|---:|---|
-| MercadoLibre | HackerOne | $10,000 | 8 | 7 | 0 / 0 | — |
-| Goldman Sachs | HackerOne | $10,000 | 8 | 0 | 0 / 0 | — |
-| Playtika | HackerOne | $10,000 | 8 | 1 | 0 / 0 | — |
+| KHealth | HackerOne | $10,000 | 10 | 6 | 0 / 0 | — |
+| PayPal | HackerOne | $10,000 | 8 | 1 | 1 / 1 | `reports/paypal_high_report.md` |
+| Flutter UK&I | HackerOne | $10,000 | 5 | 5 | 0 / 0 | — |
 
 ## Top Priority Queue (Live)
 

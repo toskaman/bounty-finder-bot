@@ -133,9 +133,61 @@
       "critical_high": 0,
       "top_finding": null,
       "report_path": ""
+    },
+    "hackerone_vercel": {
+      "name": "Vercel",
+      "github_repo": "https://github.com/better-auth/better-auth",
+      "pushed_at": "2026-12-14T12:52:48Z",
+      "last_scanned_utc": "2026-12-14T13:21:46.146576+00:00",
+      "findings_total": 5,
+      "critical_high": 1,
+      "top_finding": {
+        "pattern_id": "WEB-04",
+        "cwe": "CWE-89",
+        "title": "Potential SQL String Interpolation",
+        "severity": "HIGH",
+        "file": "test-instance.ts",
+        "line": 119,
+        "description": "Formatted/template SQL queries can allow SQL injection when user input is interpolated.",
+        "remediation": "Use parameterized / prepared SQL statements exclusively.",
+        "snippet": ");\n\t\tif (postgresSchema) {\n\t\t\tawait pool.query(\n\t\t\t\t`CREATE SCHEMA IF NOT EXISTS ${quotePostgresIdentifier(\n\t\t\t\t\tpostgresSc",
+        "rel_path": "packages/better-auth/src/test-utils/test-instance.ts"
+      },
+      "report_path": "reports/vercel_high_report.md"
+    },
+    "hackerone_slack": {
+      "name": "Slack",
+      "github_repo": "https://github.com/slackhq/nebula",
+      "pushed_at": "2026-12-12T17:53:29Z",
+      "last_scanned_utc": "2026-12-14T13:21:46.146576+00:00",
+      "findings_total": 0,
+      "critical_high": 0,
+      "top_finding": null,
+      "report_path": ""
+    },
+    "hackerone_arc-bbp": {
+      "name": "Arc",
+      "github_repo": "https://github.com/circlefin/arc-node",
+      "pushed_at": "2026-12-14T10:27:56Z",
+      "last_scanned_utc": "2026-12-14T13:21:46.146576+00:00",
+      "findings_total": 8,
+      "critical_high": 4,
+      "top_finding": {
+        "pattern_id": "SOL-06",
+        "cwe": "CWE-477 / SWC-115",
+        "title": "tx.origin Authorization Check",
+        "severity": "HIGH",
+        "file": "IMemo.sol",
+        "line": 23,
+        "description": "Relying on tx.origin for authorization lets phishing contracts act with caller privileges.",
+        "remediation": "Replace tx.origin checks with msg.sender or EIP-712 signed permits.",
+        "snippet": "qual the precompile caller\n///      or `tx.origin`. A contract caller is neither, so call",
+        "rel_path": "contracts/src/memo/IMemo.sol"
+      },
+      "report_path": "reports/arc_high_report.md"
     }
   },
-  "last_patrol_utc": "2026-12-13T17:53:06.853129+00:00",
+  "last_patrol_utc": "2026-12-14T13:21:46.146576+00:00",
   "source_statuses": {
     "Cantina": {
       "source": "Cantina",
@@ -220,6 +272,30 @@
       "last_probed_utc": "2026-12-13T17:53:06.853129+00:00",
       "subdomains": 8,
       "live_hosts": 1,
+      "findings": 0,
+      "report_path": ""
+    },
+    "hackerone_khealth": {
+      "name": "KHealth",
+      "last_probed_utc": "2026-12-14T13:21:46.146576+00:00",
+      "subdomains": 10,
+      "live_hosts": 6,
+      "findings": 0,
+      "report_path": ""
+    },
+    "hackerone_paypal": {
+      "name": "PayPal",
+      "last_probed_utc": "2026-12-14T13:21:46.146576+00:00",
+      "subdomains": 8,
+      "live_hosts": 1,
+      "findings": 1,
+      "report_path": "reports/paypal_high_report.md"
+    },
+    "hackerone_flutteruki": {
+      "name": "Flutter UK&I",
+      "last_probed_utc": "2026-12-14T13:21:46.146576+00:00",
+      "subdomains": 5,
+      "live_hosts": 5,
       "findings": 0,
       "report_path": ""
     }
